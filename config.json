@@ -3,16 +3,42 @@
   "siteTitle": "iPad 狀態檢視",
   "slotsPerCart": 20,
   "layers": [
-    { "name": "上層", "from": 1, "to": 10 },
-    { "name": "下層", "from": 11, "to": 20 }
+    {
+      "name": "上層",
+      "from": 1,
+      "to": 10
+    },
+    {
+      "name": "下層",
+      "from": 11,
+      "to": 20
+    }
   ],
   "carts": {
-    "A": { "name": "A 車", "class": "" },
-    "B": { "name": "B 車", "class": "" },
-    "C": { "name": "C 車", "class": "" },
-    "D": { "name": "D 車", "class": "一年一班" },
-    "E": { "name": "E 車", "class": "" },
-    "F": { "name": "F 車", "class": "" }
+    "A": {
+      "name": "A 車",
+      "class": "四年級"
+    },
+    "B": {
+      "name": "B 車",
+      "class": "三年級"
+    },
+    "C": {
+      "name": "C 車",
+      "class": "二年級"
+    },
+    "D": {
+      "name": "D 車",
+      "class": "一年一班"
+    },
+    "E": {
+      "name": "E 車",
+      "class": "六年級"
+    },
+    "F": {
+      "name": "F 車",
+      "class": "五年級"
+    }
   },
   "thresholds": {
     "offlineHours": 24,
