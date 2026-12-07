@@ -1,0 +1,6 @@
+# 絕對不要把匯出檔、姓名、序號放進公開 repo
+*.csv
+exports/
+private/
+*.xlsx
+.DS_Store

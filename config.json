@@ -1,0 +1,24 @@
+{
+  "schoolName": "南興國小",
+  "siteTitle": "iPad 狀態檢視",
+  "slotsPerCart": 20,
+  "layers": [
+    { "name": "上層", "from": 1, "to": 10 },
+    { "name": "下層", "from": 11, "to": 20 }
+  ],
+  "carts": {
+    "A": { "name": "A 車", "class": "" },
+    "B": { "name": "B 車", "class": "" },
+    "C": { "name": "C 車", "class": "" },
+    "D": { "name": "D 車", "class": "一年一班" },
+    "E": { "name": "E 車", "class": "" },
+    "F": { "name": "F 車", "class": "" }
+  },
+  "thresholds": {
+    "offlineHours": 24,
+    "acResetDays": 3,
+    "lowBattery": 20,
+    "staleDataHours": 3
+  },
+  "privateUrl": ""
+}
