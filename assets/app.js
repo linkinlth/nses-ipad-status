@@ -2,16 +2,8 @@
 (function () {
   'use strict';
   var TZ = 'Asia/Taipei';
-  var CART_COLORS = {
-    A: ['#007aff', '#e8f1ff'], B: ['#34c759', '#e6f8ec'], C: ['#af52de', '#f4e9fb'],
-    D: ['#ff9500', '#fff3e0'], E: ['#ff2d55', '#ffe8ee'], F: ['#5856d6', '#ecebff']
-  };
   var CONFIG = null, DATA = null, HISTORY = [], NOW = new Date(), ALL = [];
-  var state = { tab: 'grid', cart: 'all', status: 'all', q: '', showAllActions: false };
-  var TABS = [
-    ['grid', '車格'], ['low', '低電量'], ['ac2', 'AC2 重設'], ['teachers', '教師機'],
-    ['unassigned', '未分配'], ['print', '巡車單'], ['history', '歷史']
-  ];
+
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -114,90 +106,150 @@
 
   var M; // 目前整理過的資料
 
+
+  /* ---------- 分頁定義 ---------- */
+  // 底部分頁列：儀表板 / 車格 / 待處理 / 巡車單 / 更多
+  var VIEWS = ['dash', 'grid', 'todo', 'print', 'more'];
+  var state = { view: 'dash', cart: 'all', status: 'all', q: '', todo: 'all', more: 'menu', showAllActions: false };
+  var HASH_MAP = {
+    dash: ['dash', ''], grid: ['grid', ''],
+    todo: ['todo', 'all'], low: ['todo', 'low'], ac2: ['todo', 'ac2'],
+    more: ['more', 'menu'], teachers: ['more', 'teachers'], unassigned: ['more', 'unassigned'], history: ['more', 'history'],
+    print: ['print', '']
+  };
+  function applyHash() {
+    var h = (location.hash || '').replace('#', '');
+    var m = HASH_MAP[h];
+    if (!m) return;
+    state.view = m[0];
+    if (m[0] === 'todo' && m[1]) state.todo = m[1];
+    if (m[0] === 'more' && m[1]) state.more = m[1];
+  }
+  function currentHash() {
+    if (state.view === 'todo' && state.todo !== 'all') return state.todo;
+    if (state.view === 'more' && state.more !== 'menu') return state.more;
+    return state.view;
+  }
+
+  var CART_COLORS = { A: '#007AFF', B: '#34C759', C: '#AF52DE', D: '#FF9500', E: '#FF2D55', F: '#5856D6' };
+  function cartColor(L) { return CART_COLORS[L] || '#007AFF'; }
+
+  /* ---------- 圖示（SF Symbols 風格線條）---------- */
+  var ICONS = {
+    gauge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8.5 8.5 0 1 1 16 0"/><path d="M12 17l4-5"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 19.5H3z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 15.5h6"/></svg>',
+    more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    battery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="7" width="16" height="10" rx="2.5"/><path d="M21 10.5v3" stroke-linecap="round"/><rect x="4.5" y="9" width="4" height="6" rx="1" fill="currentColor" stroke="none"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".8" fill="currentColor"/></svg>',
+    printer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2"/><rect x="7" y="13.5" width="10" height="7"/></svg>',
+    person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.8-4 4-6 7.5-6s6.7 2 7.5 6"/></svg>',
+    tray: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 13.5 6 5h12l2.5 8.5V19h-17z"/><path d="M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 5 5"/></svg>'
+  };
+  function icon(n) { return ICONS[n] || ''; }
+
   /* ---------- 儀表板 ---------- */
+  function largeTitle(title, sub, stale) {
+    return '<header class="large-title"><div><div class="lt-kicker">' + esc(CONFIG.schoolName) + '</div><h1>' + esc(title) + '</h1>' +
+      (sub ? '<div class="lt-sub">' + sub + '</div>' : '') + '</div></header>';
+  }
+  function updatedSub() {
+    var ageMs = NOW - new Date(DATA.generatedAt);
+    var stale = ageMs > CONFIG.thresholds.staleDataHours * 36e5;
+    return '資料更新：' + esc(exact(new Date(DATA.generatedAt))) + '（' + esc(agoLong(ageMs)) + '）' +
+      (stale ? ' <span class="stale-flag">· 資料已過時</span>' : '');
+  }
+
   function dashboard() {
     var c = counts(ALL);
     var ageMs = NOW - new Date(DATA.generatedAt);
     var staleH = CONFIG.thresholds.staleDataHours;
     var banner = '';
     if (ageMs > staleH * 36e5) {
-      banner = '<div class="banner bad"><b>資料已經 ' + esc(agoLong(ageMs).replace('前', '')) + '沒有更新。</b>下面的「沒回報」是依現在時間重新計算的，但回報時間本身可能已經過時，請先確認更新流程有沒有在跑。</div>';
+      banner = '<div class="banner bad">' + icon('alert') + '<div><b>資料已經 ' + esc(agoLong(ageMs).replace('前', '')) + '沒有更新。</b>下面的「沒回報」是依現在時間重新計算的，但回報時間本身可能已經過時，請先確認更新流程有沒有在跑。</div></div>';
     }
     var batteryKnown = ALL.filter(function (d) { return d.battery != null; }).length;
     var battBanner = batteryKnown === 0
-      ? '<div class="banner info">目前資料裡還沒有電量，所以「低電量」暫時都是 0；等電量資料接上後會自動顯示。</div>' : '';
+      ? '<div class="banner info">' + icon('battery') + '<div>目前資料裡還沒有電量，所以「低電量」暫時都是 0；等電量資料接上後會自動顯示。</div></div>' : '';
 
-    function kpi(cls, label, num, sub, target) {
-      return '<button class="kpi ' + cls + (num === 0 ? ' zero' : '') + '" data-go="' + target + '">' +
-        '<div class="k-label">' + label + '</div><div class="k-num">' + num + '<small>台</small></div>' +
-        '<div class="k-sub">' + sub + '</div></button>';
+    function kpi(cls, label, ic, num, sub, target) {
+      return '<button class="widget ' + cls + (num === 0 ? ' zero' : '') + '" data-go="' + target + '">' +
+        '<div class="w-head">' + icon(ic) + '<span>' + label + '</span></div>' +
+        '<div><div class="w-num">' + num + '<small>台</small></div><div class="w-sub">' + sub + '</div></div></button>';
     }
     var pct = function (n) { return c.total ? (n / c.total * 100) : 0; };
-    var totalCard = '<div class="kpi total"><div><div class="k-label">全校 iPad</div>' +
-      '<div class="k-num">' + c.total + '<small>台</small></div></div>' +
-      '<div style="flex:1;display:flex;justify-content:flex-end"><div class="stackbar" title="綠 正常／黃 沒回報／橘 低電量／紅 離線超過 ' + CONFIG.thresholds.acResetDays + ' 天">' +
+    var totalCard = '<div class="widget total"><div class="w-row"><div><div class="w-head"><span>全校 iPad</span></div>' +
+      '<div class="w-num">' + c.total + '<small>台</small></div></div>' +
+      '<div style="flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:6px">' +
+      '<div class="stackbar" style="width:100%">' +
       '<i class="seg-ok" style="width:' + pct(c.ok) + '%"></i><i class="seg-short" style="width:' + pct(c.short) + '%"></i>' +
-      '<i class="seg-low" style="width:' + pct(c.low) + '%"></i><i class="seg-long" style="width:' + pct(c.long) + '%"></i></div></div></div>';
+      '<i class="seg-low" style="width:' + pct(c.low) + '%"></i><i class="seg-long" style="width:' + pct(c.long) + '%"></i></div>' +
+      '<div class="stack-legend"><span style="--c:var(--sys-green)">正常</span><span style="--c:var(--sys-yellow)">沒回報</span>' +
+      (c.low ? '<span style="--c:var(--sys-orange)">低電量</span>' : '') + '<span style="--c:var(--sys-red)">離線 >' + CONFIG.thresholds.acResetDays + ' 天</span></div></div></div></div>';
 
-    var kpis = '<div class="kpis">' + totalCard +
-      kpi('bad', '要處理', c.todo, '低電量 + 離線超過 ' + CONFIG.thresholds.acResetDays + ' 天', 'ac2') +
-      kpi('warn', '沒回報', c.offline, '超過 ' + CONFIG.thresholds.offlineHours + ' 小時沒連線', 'ac2') +
-      kpi('low', '低電量', c.low, '低於 ' + CONFIG.thresholds.lowBattery + '%', 'low') +
-      kpi('ok', '正常', c.ok, '一天內有回報', 'grid') + '</div>';
+    var kpis = '<div class="widgets">' + totalCard +
+      kpi('bad', '要處理', 'alert', c.todo, '低電量 + 離線超過 ' + CONFIG.thresholds.acResetDays + ' 天', 'todo') +
+      kpi('warn', '沒回報', 'clock', c.offline, '超過 ' + CONFIG.thresholds.offlineHours + ' 小時沒連線', 'todo') +
+      kpi('low', '低電量', 'battery', c.low, '低於 ' + CONFIG.thresholds.lowBattery + '%', 'low') +
+      kpi('ok', '正常', 'check', c.ok, CONFIG.thresholds.offlineHours + ' 小時內有回報', 'grid') + '</div>';
 
-    // 各車健康度
-    var tiles = Object.keys(CONFIG.carts).map(function (L) {
+    // 各車狀況（分組清單）
+    var rows = Object.keys(CONFIG.carts).map(function (L) {
       var devs = ALL.filter(function (d) { return d.group === L; });
       var cc = counts(devs);
       var dots = M.perCart[L].map(function (s) {
-        if (!s.devices.length) return '<i class="dot empty"></i>';
+        if (!s.devices.length) return '<i class="empty"></i>';
         var worst = s.devices.slice().sort(function (a, b) { return rank(b) - rank(a); })[0];
-        return '<i class="dot ' + worst.tier + (s.devices.length > 1 ? ' dup' : '') + '"></i>';
+        return '<i class="' + worst.tier + (s.devices.length > 1 ? ' dup' : '') + '"></i>';
       }).join('');
       var empty = CONFIG.slotsPerCart - M.perCart[L].filter(function (s) { return s.devices.length; }).length;
-      return htile(L, cartShort(L), CONFIG.carts[L]['class'], cc, '<div class="dots">' + dots + '</div>',
-        cc.total + ' 台 · 空 ' + empty + ' 格');
+      return hrow(L, cartShort(L), CONFIG.carts[L]['class'], cc, dots, cc.total + ' 台 · 空 ' + empty + ' 格', '<span class="cart-dot" style="background:' + cartColor(L) + '">' + L + '</span>');
     });
-    tiles.push(htile('T', '教師機', '', counts(M.teachers),
-      '<div class="dots">' + M.teachers.map(function (d) { return '<i class="dot ' + d.tier + '"></i>'; }).join('') + '</div>',
-      M.teachers.length + ' 台'));
-    tiles.push(htile('U', '未分配', '', counts(M.unassigned),
-      '<div class="dots">' + M.unassigned.map(function (d) { return '<i class="dot ' + d.tier + '"></i>'; }).join('') + '</div>',
-      M.unassigned.length + ' 台 · 還沒歸到車格'));
+    rows.push(hrow('T', '教師機', '', counts(M.teachers),
+      M.teachers.map(function (d) { return '<i class="' + d.tier + '"></i>'; }).join(''), M.teachers.length + ' 台',
+      '<span class="lead-icon" style="background:var(--sys-blue)">' + icon('person') + '</span>'));
+    rows.push(hrow('U', '未分配', '', counts(M.unassigned),
+      M.unassigned.map(function (d) { return '<i class="' + d.tier + '"></i>'; }).join(''), M.unassigned.length + ' 台 · 還沒歸到車格',
+      '<span class="lead-icon" style="background:var(--sys-gray)">' + icon('tray') + '</span>'));
 
-    var health = '<div class="card"><div class="section-title"><h2>各車狀況</h2><span class="small">點一下看那台車</span></div>' +
-      '<div class="health">' + tiles.join('') + '</div></div>';
+    var health = '<section class="block"><div class="sec-head"><h2>各車狀況</h2><span class="r">點一下看那台車</span></div>' +
+      '<div class="list">' + rows.join('') + '</div></section>';
 
     // 立刻要處理
     var acts = actionItems();
     var shown = state.showAllActions ? acts : acts.slice(0, 6);
     var actHtml = acts.length
-      ? '<ul class="actions">' + shown.map(function (a) {
-        return '<li><button class="act ' + a.cls + '" data-detail="' + esc(a.key) + '"' + (a.go ? ' data-go="' + a.go + '"' : '') + '>' +
-          '<span class="a-dot"></span><span class="a-main"><div class="a-title">' + esc(a.title) + '</div><div class="a-sub">' + esc(a.sub) + '</div></span><span class="a-chev">›</span></button></li>';
-      }).join('') + '</ul>' +
-      (acts.length > 6 ? '<button class="btn" style="margin-top:8px;width:100%" data-toggle-actions="1">' + (state.showAllActions ? '收合' : '看全部 ' + acts.length + ' 項') + '</button>' : '')
-      : '<div class="empty-ok">目前沒有需要處理的事項</div>';
-    var action = '<div class="card"><div class="section-title"><h2>立刻要處理</h2><span class="small">依緊急程度排序</span></div>' + actHtml + '</div>';
+      ? '<div class="list">' + shown.map(function (a) {
+        return '<button class="lrow" data-detail="' + esc(a.key) + '"' + (a.go ? ' data-go="' + a.go + '"' : '') + '>' +
+          '<span class="lead-dot ' + a.cls + '"></span><span class="lr-main"><div class="lr-title">' + esc(a.title) + '</div><div class="lr-sub">' + esc(a.sub) + '</div></span><span class="chev"></span></button>';
+      }).join('') + '</div>' +
+      (acts.length > 6 ? '<div style="text-align:center;margin-top:8px"><button class="link-btn" data-toggle-actions="1">' + (state.showAllActions ? '收合' : '看全部 ' + acts.length + ' 項') + '</button></div>' : '')
+      : '<div class="list"><div class="lrow"><span class="lead-icon" style="background:var(--sys-green)">' + icon('check') + '</span><span class="lr-main"><div class="lr-title">目前沒有需要處理的事項</div></span></div></div>';
+    var action = '<section class="block"><div class="sec-head"><h2>立刻要處理</h2><span class="r">依緊急程度排序</span></div>' + actHtml + '</section>';
 
-    var priv = CONFIG.privateUrl
-      ? '<a class="btn" href="' + esc(CONFIG.privateUrl) + '" target="_blank" rel="noopener">保管老師與地點</a>' : '';
-
-    return '<header class="top"><div><div class="kicker">' + esc(CONFIG.schoolName) + '</div><h1>iPad 狀態儀表板</h1>' +
-      '<div class="updated">資料更新：' + esc(exact(new Date(DATA.generatedAt))) + '（' + esc(agoLong(ageMs)) + '）</div></div>' +
-      '<div class="top-actions">' + priv + '<button class="btn primary" id="refresh">重新整理</button></div></header>' +
+    return largeTitle('iPad 狀態儀表板', updatedSub()) +
       banner + battBanner + kpis +
-      '<div class="dash-grid">' + health + action + '</div>';
+      '<div class="dash-cols">' + health + action + '</div>';
   }
   function rank(d) { return { ok: 0, short: 1, low: 2, long: 3 }[d.tier] || 0; }
-  function htile(key, name, cls, cc, dots, line) {
-    var sc = 's-ok', badge = '全部正常';
-    if (cc.todo > 0) { sc = 's-bad'; badge = cc.todo + ' 台要處理'; }
-    else if (cc.short > 0) { sc = 's-warn'; badge = cc.short + ' 台沒回報'; }
-    if (cc.total === 0) { sc = ''; badge = '沒有裝置'; }
-    return '<button class="htile ' + sc + '" data-cart="' + key + '"><div class="h-head"><span class="h-name">' + esc(name) +
-      (cls ? ' <span class="h-class">' + esc(cls) + '</span>' : '') + '</span><span class="h-badge">' + badge + '</span></div>' +
-      dots + '<div class="h-nums">' + esc(line) + '</div></button>';
+  function hrow(key, name, cls, cc, dots, line, lead) {
+    var sc = 'ok', badge = '全部正常';
+    if (cc.todo > 0) { sc = 'bad'; badge = cc.todo + ' 台要處理'; }
+    else if (cc.short > 0) { sc = 'warn'; badge = cc.short + ' 台沒回報'; }
+    if (cc.total === 0) { badge = '沒有裝置'; }
+    return '<button class="lrow icon-inset hrow" data-cart="' + key + '">' + lead +
+      '<span class="h-body"><span class="h-top"><span class="h-title"><b>' + esc(name) + '</b>' +
+      (cls ? '<span class="h-grade">' + esc(cls) + '</span>' : '') + '</span>' +
+      '<span class="st ' + sc + ' h-st">' + badge + '</span></span>' +
+      '<span class="h-bottom"><span class="mini-dots">' + dots + '</span><span class="lr-sub">' + esc(line) + '</span></span></span>' +
+      '<span class="chev"></span></button>';
   }
 
   function actionItems() {
@@ -205,25 +257,25 @@
     ALL.filter(function (d) { return d.tier === 'low'; })
       .sort(function (a, b) { return a.battery - b.battery; })
       .forEach(function (d) {
-        items.push({ cls: 'a-low', key: dkey(d), title: d.label + (d.name ? ' ' + d.name : '') + '　電量 ' + d.battery + '%', sub: groupName(d) + ' · 請先充電' });
+        items.push({ cls: 'low', key: dkey(d), title: d.label + (d.name ? ' ' + d.name : '') + '　電量 ' + d.battery + '%', sub: groupName(d) + ' · 請先充電' });
       });
     ALL.filter(function (d) { return d.tier === 'long'; })
       .sort(function (a, b) { return b.hours - a.hours; })
       .forEach(function (d) {
-        items.push({ cls: 'a-long', key: dkey(d), title: d.label + (d.name ? ' ' + d.name : '') + '　離線 ' + Math.floor(d.hours / 24) + ' 天', sub: groupName(d) + ' · 建議 AC2 檢查或重設' });
+        items.push({ cls: 'long', key: dkey(d), title: d.label + (d.name ? ' ' + d.name : '') + '　離線 ' + Math.floor(d.hours / 24) + ' 天', sub: groupName(d) + ' · 建議 AC2 檢查或重設' });
       });
     Object.keys(M.perCart).forEach(function (L) {
       M.perCart[L].forEach(function (s) {
-        if (s.devices.length > 1) items.push({ cls: 'a-dup', key: dkey(s.devices[0]), title: s.label + ' 有 ' + s.devices.length + ' 台使用同一個格號', sub: cartTitle(L) + ' · 請確認哪一台才屬於這格，或改名' });
+        if (s.devices.length > 1) items.push({ cls: 'dup', key: dkey(s.devices[0]), title: s.label + ' 有 ' + s.devices.length + ' 台使用同一個格號', sub: cartTitle(L) + ' · 請確認哪一台才屬於這格，或改名' });
       });
     });
     ALL.filter(function (d) { return d.tier === 'short'; })
       .sort(function (a, b) { return b.hours - a.hours; })
       .forEach(function (d) {
-        items.push({ cls: 'a-short', key: dkey(d), title: d.label + (d.name ? ' ' + d.name : '') + '　' + ago(d.hours) + '才回報', sub: groupName(d) + ' · 超過 ' + th.offlineHours + ' 小時沒回報' });
+        items.push({ cls: 'short', key: dkey(d), title: d.label + (d.name ? ' ' + d.name : '') + '　' + ago(d.hours) + '才回報', sub: groupName(d) + ' · 超過 ' + th.offlineHours + ' 小時沒回報' });
       });
     if (M.unassigned.length) {
-      items.push({ cls: 'a-info', key: '', go: 'unassigned', title: '有 ' + M.unassigned.length + ' 台還沒有分配到車格', sub: '在 Jamf 把裝置名稱改成「NSES-車號＋兩位格號」就會自動歸位' });
+      items.push({ cls: 'info', key: '', go: 'unassigned', title: '有 ' + M.unassigned.length + ' 台還沒有分配到車格', sub: '在 Jamf 把裝置名稱改成「NSES-車號＋兩位格號」就會自動歸位' });
     }
     return items;
   }
@@ -235,29 +287,34 @@
   var dkeys = {};
   function dkey(d) { var k = d.group + '|' + d.label + '|' + (d.last ? d.last.getTime() : 0); dkeys[k] = d; return k; }
 
-  /* ---------- 分頁與篩選 ---------- */
-  function tabsHtml() {
-    var c = counts(ALL);
-    var cnt = { low: c.low, ac2: c.long, teachers: M.teachers.length, unassigned: M.unassigned.length };
-    return '<nav class="tabs" id="tabs">' + TABS.map(function (t) {
-      return '<button class="tab' + (state.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] +
-        (cnt[t[0]] != null ? '<span class="cnt">' + cnt[t[0]] + '</span>' : '') + '</button>';
-    }).join('') + '</nav>';
+  /* ---------- 篩選（分段控制）---------- */
+  function segmented(arr, key) {
+    return '<div class="seg-wrap"><div class="seg" role="tablist">' + arr.map(function (a) {
+      return '<button role="tab" class="' + (state[key] === a[0] ? 'on' : '') + '" data-filter="' + key + '" data-v="' + a[0] + '">' + esc(a[1]) + '</button>';
+    }).join('') + '</div></div>';
   }
-  var CART_CHIPS = function () {
-    return [['all', '全部']].concat(Object.keys(CONFIG.carts).map(function (L) { return [L, L + ' 車']; }), [['T', '教師機'], ['U', '未分配']]);
-  };
-  var STATUS_CHIPS = [['all', '全部'], ['ok', '正常'], ['offline', '沒回報'], ['long', '離線太久'], ['low', '低電量'], ['empty', '空格']];
+  function cartSeg() {
+    return segmented([['all', '全部']].concat(Object.keys(CONFIG.carts).map(function (L) {
+      var cls = CONFIG.carts[L]['class'];
+      return [L, L + ' 車' + (cls ? '·' + cls : '')];
+    }), [['T', '教師機'], ['U', '未分配']]), 'cart');
+  }
+  var STATUS_SEG = [['all', '全部'], ['ok', '正常'], ['offline', '沒回報'], ['long', '離線太久'], ['low', '低電量'], ['empty', '空格']];
+  function searchBox() {
+    return '<div class="search-wrap">' + icon('search') + '<input class="search" id="q" type="search" placeholder="搜尋格號或姓名，例如 A05、王○" value="' + esc(state.q) + '" autocomplete="off"></div>';
+  }
   function filtersHtml() {
-    if (['print', 'history'].indexOf(state.tab) >= 0) return '';
-    var chips = function (arr, key) {
-      return arr.map(function (a) { return '<button class="chip' + (state[key] === a[0] ? ' on' : '') + '" data-filter="' + key + '" data-v="' + a[0] + '">' + esc(a[1]) + '</button>'; }).join('');
-    };
-    var showCart = ['grid', 'low', 'ac2'].indexOf(state.tab) >= 0;
-    var showStatus = state.tab === 'grid';
-    return '<input class="search" id="q" type="search" placeholder="搜尋格號或姓名，例如 A05、王○" value="' + esc(state.q) + '" autocomplete="off">' +
-      (showCart ? '<div class="chips"><span class="chips-label">車</span>' + chips(CART_CHIPS(), 'cart') + '</div>' : '') +
-      (showStatus ? '<div class="chips"><span class="chips-label">狀態</span>' + chips(STATUS_CHIPS, 'status') + '</div>' : '');
+    var v = state.view;
+    if (v === 'grid') {
+      return searchBox() + '<div class="seg-label">車</div>' + cartSeg() + '<div class="seg-label">狀態</div>' + segmented(STATUS_SEG, 'status');
+    }
+    if (v === 'todo') {
+      var c = counts(ALL);
+      return segmented([['all', '全部'], ['low', '低電量 ' + c.low], ['ac2', 'AC2 重設 ' + c.long]], 'todo') +
+        searchBox() + '<div class="seg-label">車</div>' + cartSeg();
+    }
+    if (v === 'more' && (state.more === 'teachers' || state.more === 'unassigned')) return searchBox();
+    return '';
   }
   function matchQ(d) {
     if (!state.q) return true;
@@ -278,16 +335,23 @@
 
   /* ---------- 面板 ---------- */
   function panel() {
-    switch (state.tab) {
+    switch (state.view) {
       case 'grid': return gridPanel();
-      case 'low': return lowPanel();
-      case 'ac2': return ac2Panel();
-      case 'teachers': return personPanel('教師機', M.teachers, 'T');
-      case 'unassigned': return personPanel('未分配', M.unassigned, 'U');
+      case 'todo': return todoPanel();
       case 'print': return printPanel();
-      case 'history': return historyPanel();
+      case 'more': return morePanel();
     }
     return '';
+  }
+  function viewTitle() {
+    if (state.view === 'dash') return 'iPad 狀態儀表板';
+    if (state.view === 'grid') return '車格';
+    if (state.view === 'todo') return '待處理';
+    if (state.view === 'print') return '巡車單';
+    if (state.more === 'teachers') return '教師機';
+    if (state.more === 'unassigned') return '未分配';
+    if (state.more === 'history') return '歷史';
+    return '更多';
   }
 
   function cellHtml(s, L) {
@@ -309,16 +373,22 @@
       '<span class="c-name">' + esc(d.name || '—') + '</span><span class="c-time">' + ago(d.hours) + '</span>' + batt + '</button>';
   }
 
+  function gradeTag(L) {
+    var g = (CONFIG.carts[L] || {})['class'];
+    return g ? '<span class="grade">' + esc(g) + '</span>' : '';
+  }
+
   function gridPanel() {
     var order = Object.keys(CONFIG.carts);
     var show = order.filter(function (L) { return state.cart === 'all' || state.cart === L; });
     var matched = ALL.filter(function (d) { return d.kind === 'cart' && matchCart(d) && matchStatus(d) && matchQ(d); }).length;
     var anyFilter = state.cart !== 'all' || state.status !== 'all' || state.q;
-    var out = '<div class="legend"><span><i class="lg-ok"></i>正常</span><span><i class="lg-short"></i>沒回報 1–' + CONFIG.thresholds.acResetDays + ' 天</span>' +
-      '<span><i class="lg-long"></i>離線超過 ' + CONFIG.thresholds.acResetDays + ' 天</span><span><i class="lg-low"></i>低電量</span><span><i class="lg-empty"></i>空格</span><span><i class="lg-dup"></i>格號重複</span></div>';
+    var th = CONFIG.thresholds;
+    var out = '<div class="legend"><span><i style="--c:var(--sys-green)"></i>正常</span><span><i style="--c:var(--sys-yellow)"></i>沒回報 1–' + th.acResetDays + ' 天</span>' +
+      '<span><i style="--c:var(--sys-red)"></i>離線超過 ' + th.acResetDays + ' 天</span><span><i style="--c:var(--sys-orange)"></i>低電量</span><span><i class="o"></i>空格</span><span><i style="--c:var(--dup-bg);box-shadow:0 0 0 1.5px var(--sys-red) inset"></i>格號重複</span></div>';
     if (anyFilter) out += '<div class="result-line">符合條件的車上 iPad：' + matched + ' 台（沒符合的格子會變淡）</div>';
     if (state.cart === 'T' || state.cart === 'U') {
-      out += '<div class="empty-state"><b>你選的是' + (state.cart === 'T' ? '教師機' : '未分配') + '</b>它們不在車格裡，請切到「' + (state.cart === 'T' ? '教師機' : '未分配') + '」分頁。</div>';
+      out += '<div class="empty-state"><b>' + (state.cart === 'T' ? '教師機' : '未分配') + '不在車格裡</b>請到「更多」分頁查看。</div>';
       return out;
     }
     show.forEach(function (L) {
@@ -326,15 +396,14 @@
       var cc = counts(ALL.filter(function (d) { return d.group === L; }));
       var empty = slots.filter(function (s) { return !s.devices.length; }).length;
       var dups = slots.filter(function (s) { return s.devices.length > 1; });
-      var col = CART_COLORS[L] || ['#007aff', '#e8f1ff'];
       var sum = cc.total + ' 台 · 正常 ' + cc.ok + (cc.short ? ' · 沒回報 ' + cc.short : '') + (cc.long ? ' · 離線太久 ' + cc.long : '') + (cc.low ? ' · 低電量 ' + cc.low : '') + ' · 空 ' + empty + ' 格';
       var layers = CONFIG.layers.map(function (ly) {
         var cells = slots.filter(function (s) { return s.slot >= ly.from && s.slot <= ly.to; }).map(function (s) { return cellHtml(s, L); }).join('');
         return '<div class="layer-label">' + esc(ly.name) + '　' + pad(ly.from) + '–' + pad(ly.to) + '</div><div class="layer-grid">' + cells + '</div>';
       }).join('');
-      out += '<section class="card" id="cart-' + L + '"><div class="cart-head"><div class="badge" style="background:' + col[1] + ';color:' + col[0] + '">' + L + '</div>' +
-        '<div><div class="c-title">' + esc(cartShort(L)) + (CONFIG.carts[L]['class'] ? '<small>' + esc(CONFIG.carts[L]['class']) + '</small>' : '') + '</div><div class="c-sub">' + esc(sum) + '</div></div>' +
-        '<div class="push"><button class="btn" data-print="' + L + '">列印巡車單</button></div></div>' +
+      out += '<section class="cart-card" id="cart-' + L + '"><div class="cart-head"><div class="badge-letter" style="background:' + cartColor(L) + '">' + L + '</div>' +
+        '<div><div class="c-title">' + esc(cartShort(L)) + gradeTag(L) + '</div><div class="c-sub">' + esc(sum) + '</div></div>' +
+        '<div class="push"><button class="link-btn" data-print="' + L + '">' + icon('printer') + '列印巡車單</button></div></div>' +
         (dups.length ? '<div class="note-dup">' + dups.map(function (s) { return s.label; }).join('、') + ' 有兩台使用同一個格號，請確認哪一台才屬於這格。</div>' : '') +
         layers + '</section>';
     });
@@ -343,75 +412,132 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
   function rowHtml(d, rightHtml) {
-    return '<li><button class="row" data-detail="' + esc(dkey(d)) + '"><span class="pill ' + d.tier + '">' + esc(d.label) + '</span>' +
-      '<span class="r-main"><div class="r-title">' + esc(d.name || groupName(d)) + '</div><div class="r-sub">' + esc(groupName(d)) + ' · ' + esc(d.model) + '</div></span>' +
-      '<span class="r-right">' + rightHtml + '</span></button></li>';
+    return '<button class="lrow" data-detail="' + esc(dkey(d)) + '"><span class="badge ' + d.tier + '">' + esc(d.label) + '</span>' +
+      '<span class="lr-main"><div class="lr-title">' + esc(d.name || groupName(d)) + '</div><div class="lr-sub"><span class="nw">' + esc(groupName(d)) + '</span> · <span class="nw">' + esc(d.model) + '</span></div></span>' +
+      '<span class="lr-right nowrap">' + rightHtml + '</span><span class="chev"></span></button>';
+  }
+
+  function todoPanel() {
+    var out = '';
+    if (state.todo === 'all' || state.todo === 'low') out += lowPanel();
+    if (state.todo === 'all' || state.todo === 'ac2') out += ac2Panel();
+    return out;
   }
 
   function lowPanel() {
     var th = CONFIG.thresholds;
     var known = ALL.filter(function (d) { return d.battery != null; });
     var list = ALL.filter(function (d) { return d.tier === 'low' && matchCart(d) && matchQ(d); }).sort(function (a, b) { return a.battery - b.battery; });
-    var out = '<div class="card"><div class="section-title"><h2>低電量清單</h2><span class="small">低於 ' + th.lowBattery + '%</span></div>';
+    var out = '<section class="block"><div class="sec-head"><h2>低電量清單</h2><span class="r">低於 ' + th.lowBattery + '%</span></div>';
     if (!known.length) {
       out += '<div class="empty-state"><b>電量資料還沒接上</b>目前 Jamf 匯出的清單沒有電池百分比，所以暫時無法列出低電量的 iPad（電量顯示為「未知」）。<br>等電量資料接上，低於 ' + th.lowBattery + '% 的 iPad 會自動出現在這裡，並計入首頁「要處理」。</div>';
     } else if (!list.length) {
-      out += '<div class="empty-ok">沒有低電量的 iPad（已有 ' + known.length + ' 台提供電量）</div>';
+      out += '<div class="list"><div class="empty-ok">沒有低電量的 iPad（已有 ' + known.length + ' 台提供電量）</div></div>';
     } else {
-      out += '<ul class="rows">' + list.map(function (d) { return rowHtml(d, '<b>' + d.battery + '%</b><br>' + esc(ago(d.hours))); }).join('') + '</ul>';
+      out += '<div class="list">' + list.map(function (d) { return rowHtml(d, '<b>' + d.battery + '%</b><br><span class="small">' + esc(ago(d.hours)) + '</span>'); }).join('') + '</div>';
     }
-    return out + '</div>';
+    return out + '</section>';
   }
 
   function ac2Panel() {
     var th = CONFIG.thresholds;
     var all = ALL.filter(function (d) { return d.tier === 'long'; });
     var list = all.filter(function (d) { return matchCart(d) && matchQ(d); }).sort(function (a, b) { return b.hours - a.hours; });
-    var out = '<div class="card"><div class="section-title"><h2>AC2 重設清單</h2><span class="small">離線超過 ' + th.acResetDays + ' 天</span></div>' +
-      '<div class="help">離線太久的 iPad 通常是沒電、關機、收在別處，或和 Jamf 失聯了。可以先充電開機確認；還是沒回報的，再用 Apple Configurator 2（AC2）檢查或重設。目前共 ' + all.length + ' 台。</div>';
-    if (!list.length) out += '<div class="empty-ok">沒有離線超過 ' + th.acResetDays + ' 天的 iPad</div>';
-    else out += '<ul class="rows">' + list.map(function (d) { return rowHtml(d, '<b>' + Math.floor(d.hours / 24) + ' 天</b><br>' + esc(exact(d.last))); }).join('') + '</ul>' +
-      '<button class="btn" style="margin-top:10px;width:100%" data-print="ac2">列印這份清單</button>';
-    return out + '</div>';
+    var out = '<section class="block"><div class="sec-head"><h2>AC2 重設清單</h2><span class="r">離線超過 ' + th.acResetDays + ' 天 · ' + all.length + ' 台</span></div>';
+    if (!list.length) out += '<div class="list"><div class="empty-ok">沒有離線超過 ' + th.acResetDays + ' 天的 iPad</div></div>';
+    else out += '<div class="list">' + list.map(function (d) { return rowHtml(d, '<b>' + Math.floor(d.hours / 24) + ' 天</b><br><span class="small">' + esc(exact(d.last)) + '</span>'); }).join('') + '</div>' +
+      '<div style="text-align:center;margin-top:8px"><button class="link-btn" data-print="ac2">' + icon('printer') + '列印這份清單</button></div>';
+    out += '<p class="group-footer">離線太久的 iPad 通常是沒電、關機、收在別處，或和 Jamf 失聯了。可以先充電開機確認；還是沒回報的，再用 Apple Configurator 2（AC2）檢查或重設。</p>';
+    return out + '</section>';
   }
 
   function personPanel(title, list, grp) {
     var shown = list.filter(function (d) { return matchQ(d); });
     var c = counts(list);
-    var out = '<div class="card"><div class="section-title"><h2>' + title + '</h2><span class="small">' + list.length + ' 台 · 正常 ' + c.ok + (c.offline ? ' · 沒回報 ' + c.offline : '') + '</span></div>';
-    if (grp === 'T') out += '<div class="help">教師機不佔學生車格。姓名只顯示頭尾，中間以 ○ 遮蔽。</div>';
-    if (grp === 'U') out += '<div class="help">這些 iPad 在 Jamf 裡還叫「iPad」（沒有車號與格號），所以還不能放進車格。在 Jamf 改名為「NSES-車號＋兩位格號」（例如 NSES-B06）後，下次更新就會自動歸位。</div>';
+    var out = '<section class="block"><div class="sec-head"><h2>' + title + '</h2><span class="r">' + list.length + ' 台 · 正常 ' + c.ok + (c.offline ? ' · 沒回報 ' + c.offline : '') + '</span></div>';
     if (!shown.length) out += '<div class="empty-state">沒有符合的裝置</div>';
-    else out += '<div class="person-grid">' + shown.map(function (d) {
-      return '<button class="pcard ' + d.tier + '" data-detail="' + esc(dkey(d)) + '"><div class="p-label">' + esc(d.label) + '</div>' +
-        '<div class="p-name">' + esc(d.name || d.model) + '</div><div class="p-sub">' + esc(ago(d.hours)) + (d.name ? ' · ' + esc(d.model) : '') + '</div></button>';
+    else out += '<div class="list">' + shown.map(function (d) {
+      return '<button class="lrow" data-detail="' + esc(dkey(d)) + '"><span class="badge ' + d.tier + '">' + esc(d.label) + '</span>' +
+        '<span class="lr-main"><div class="lr-title">' + esc(d.name || d.model) + '</div><div class="lr-sub">' + esc(ago(d.hours)) + (d.name ? ' · ' + esc(d.model) : '') + '</div></span><span class="chev"></span></button>';
     }).join('') + '</div>';
-    return out + '</div>';
+    if (grp === 'T') out += '<p class="group-footer">教師機不佔學生車格。姓名只顯示頭尾，中間以 ○ 遮蔽。</p>';
+    if (grp === 'U') out += '<p class="group-footer">這些 iPad 在 Jamf 裡還叫「iPad」（沒有車號與格號），所以還不能放進車格。在 Jamf 改名為「NSES-車號＋兩位格號」（例如 NSES-B06）後，下次更新就會自動歸位。</p>';
+    return out + '</section>';
   }
 
   function printPanel() {
-    var out = '<div class="card"><h2>巡車單</h2><p class="muted small" style="margin-top:4px">每台車一張 A4，列出 20 個格子的標籤、姓名（已遮蔽）、最後回報與狀態，並有「在車上／已充電／備註」讓巡檢時手寫勾選。列印內容是按下按鈕當下的資料。</p>' +
-      '<div class="print-grid">' + Object.keys(CONFIG.carts).map(function (L) {
-        return '<button class="btn" data-print="' + L + '">' + esc(cartTitle(L)) + '</button>';
-      }).join('') + '<button class="btn primary" data-print="all">列印全部（含 AC2 清單）</button><button class="btn" data-print="ac2">AC2 重設清單</button></div></div>';
+    var li = function (attr, lead, title, sub) {
+      return '<button class="lrow icon-inset" ' + attr + '>' + lead + '<span class="lr-main"><div class="lr-title">' + title + '</div>' + (sub ? '<div class="lr-sub">' + sub + '</div>' : '') + '</span>' +
+        '<span style="color:var(--sys-blue);display:flex">' + icon('printer') + '</span></button>';
+    };
+    var out = '<section class="block"><div class="group-label">每台車一張</div><div class="list">' + Object.keys(CONFIG.carts).map(function (L) {
+      var cc = counts(ALL.filter(function (d) { return d.group === L; }));
+      return li('data-print="' + L + '"', '<span class="cart-dot" style="background:' + cartColor(L) + '">' + L + '</span>', esc(cartTitle(L)) + ' 巡車單', cc.total + ' 台');
+    }).join('') + '</div></section>' +
+      '<section class="block"><div class="list">' +
+      li('data-print="ac2"', '<span class="lead-icon" style="background:var(--sys-orange)">' + icon('doc') + '</span>', 'AC2 重設清單', '離線超過 ' + CONFIG.thresholds.acResetDays + ' 天') +
+      '<button class="lrow icon-inset" data-print="all"><span class="lead-icon" style="background:var(--sys-blue)">' + icon('printer') + '</span><span class="lr-main"><div class="lr-title" style="color:var(--sys-blue);font-weight:600">列印全部（含 AC2 清單）</div></span><span class="chev"></span></button>' +
+      '</div><p class="group-footer">每台車一張 A4，列出 20 個格子的標籤、姓名（已遮蔽）、最後回報與狀態，並有「在車上／已充電／備註」讓巡檢時手寫勾選。列印內容是按下按鈕當下的資料。</p></section>';
+    return out;
+  }
+
+  function moreMenu() {
+    var c = counts(ALL);
+    var item = function (attr, color, ic, title, sub, right) {
+      return '<button class="lrow icon-inset" ' + attr + '><span class="lead-icon" style="background:' + color + '">' + icon(ic) + '</span>' +
+        '<span class="lr-main"><div class="lr-title">' + title + '</div>' + (sub ? '<div class="lr-sub">' + sub + '</div>' : '') + '</span>' +
+        (right ? '<span class="lr-right">' + right + '</span>' : '') + '<span class="chev"></span></button>';
+    };
+    var out = '<section class="block"><div class="list">' +
+      item('data-more="teachers"', 'var(--sys-blue)', 'person', '教師機', '', M.teachers.length + ' 台') +
+      item('data-more="unassigned"', 'var(--sys-gray)', 'tray', '未分配', '還沒歸到車格', M.unassigned.length + ' 台') +
+      item('data-more="history"', 'var(--sys-purple)', 'chart', '歷史', '每天的台數紀錄', '') +
+      '</div></section>';
+    if (CONFIG.privateUrl) {
+      out += '<section class="block"><div class="list"><a class="lrow icon-inset" href="' + esc(CONFIG.privateUrl) + '" target="_blank" rel="noopener">' +
+        '<span class="lead-icon" style="background:var(--sys-green)">' + icon('lock') + '</span><span class="lr-main"><div class="lr-title">保管老師與地點</div><div class="lr-sub">需用學校 Google 帳號登入</div></span><span class="chev"></span></a></div></section>';
+    }
+    var th = CONFIG.thresholds;
+    out += '<section class="block"><div class="group-label">狀態規則</div><div class="list">' +
+      '<div class="lrow"><span class="badge ok">正常</span><span class="lr-main"><div class="lr-title">' + th.offlineHours + ' 小時內有回報</div></span></div>' +
+      '<div class="lrow"><span class="badge short">沒回報</span><span class="lr-main"><div class="lr-title">超過 ' + th.offlineHours + ' 小時沒回報</div></span></div>' +
+      '<div class="lrow"><span class="badge long">離線太久</span><span class="lr-main"><div class="lr-title">離線超過 ' + th.acResetDays + ' 天，列入 AC2 重設清單</div></span></div>' +
+      '<div class="lrow"><span class="badge low">低電量</span><span class="lr-main"><div class="lr-title">電量低於 ' + th.lowBattery + '%</div></span></div>' +
+      '<div class="lrow"><span class="badge" style="background:var(--fill-3)">要處理</span><span class="lr-main"><div class="lr-title">低電量 ＋ 離線太久</div></span></div>' +
+      '</div></section>';
+    out += '<section class="block"><div class="group-label">充電車與年級</div><div class="list">' + Object.keys(CONFIG.carts).map(function (L) {
+      return '<button class="lrow icon-inset" data-cart="' + L + '"><span class="cart-dot" style="background:' + cartColor(L) + '">' + L + '</span>' +
+        '<span class="lr-main"><div class="lr-title">' + esc(cartShort(L)) + '</div></span><span class="lr-right">' + esc(CONFIG.carts[L]['class'] || '—') + '</span><span class="chev"></span></button>';
+    }).join('') + '</div></section>';
+    out += '<p class="footer-note">資料來源：Jamf School 裝置清單（唯讀），每次更新後自動換新。<br>姓名只顯示頭尾，中間以 ○ 遮蔽；公開網站不含序號與擁有者資料。</p>';
     return out;
   }
 
   function historyPanel() {
     var h = HISTORY.slice(-30);
-    var out = '<div class="card"><div class="section-title"><h2>歷史</h2><span class="small">每天最後一次更新</span></div>';
+    var out = '<section class="block"><div class="sec-head"><h2>歷史</h2><span class="r">每天最後一次更新</span></div>';
     if (h.length < 2) {
       out += '<div class="empty-state"><b>歷史資料累積中</b>每次更新資料都會記錄當天的狀況，過幾天就能在這裡看到「沒回報」台數的變化。</div>';
     } else {
       var max = Math.max.apply(null, h.map(function (x) { return x.total; }).concat([1]));
-      out += '<div class="small muted">每一條代表一天：綠＝正常、橘＝低電量、黃/紅＝沒回報</div><div class="hist-bars">' + h.map(function (x) {
+      out += '<div class="list"><div class="small muted" style="padding:12px 16px 0">每一條代表一天：綠＝正常、橘＝低電量、黃＝沒回報</div><div class="hist-bars">' + h.map(function (x) {
         var f = function (n) { return (n / max * 100) + '%'; };
-        return '<div class="b" title="' + esc(x.date) + '"><i style="height:' + f(x.ok) + ';background:#34c759"></i><i style="height:' + f(x.low) + ';background:#ff9500"></i><i style="height:' + f(x.offline) + ';background:#ffcc00"></i></div>';
-      }).join('') + '</div>';
+        return '<div class="b" title="' + esc(x.date) + '"><i style="height:' + f(x.ok) + ';background:var(--sys-green)"></i><i style="height:' + f(x.low) + ';background:var(--sys-orange)"></i><i style="height:' + f(x.offline) + ';background:var(--sys-yellow)"></i></div>';
+      }).join('') + '</div></div>';
     }
-    out += '<table class="simple"><tr><th>日期</th><th>正常</th><th>低電量</th><th>沒回報</th><th>總台數</th></tr>' +
-      HISTORY.slice(-14).reverse().map(function (x) { return '<tr><td>' + esc(x.date) + '</td><td>' + x.ok + '</td><td>' + x.low + '</td><td>' + x.offline + '</td><td>' + x.total + '</td></tr>'; }).join('') + '</table></div>';
-    return out;
+    out += '<div class="list" style="margin-top:14px">' + HISTORY.slice(-14).reverse().map(function (x) {
+      return '<div class="lrow"><span class="lr-main"><div class="lr-title">' + esc(x.date) + '</div><div class="lr-sub">共 ' + x.total + ' 台</div></span>' +
+        '<span class="badge ok">正常 ' + x.ok + '</span><span class="badge low">低電量 ' + x.low + '</span><span class="badge short">沒回報 ' + x.offline + '</span></div>';
+    }).join('') + '</div>';
+    return out + '</section>';
+  }
+
+  function morePanel() {
+    var back = state.more !== 'menu' ? '<div style="margin:-6px 0 8px"><button class="link-btn" data-more="menu">‹ 更多</button></div>' : '';
+    if (state.more === 'teachers') return back + personPanel('教師機', M.teachers, 'T');
+    if (state.more === 'unassigned') return back + personPanel('未分配', M.unassigned, 'U');
+    if (state.more === 'history') return back + historyPanel();
+    return moreMenu();
   }
 
   /* ---------- 巡車單（列印用，平常隱藏）---------- */
@@ -466,68 +592,115 @@
     Array.prototype.forEach.call(document.querySelectorAll('.sheet'), function (s) { s.classList.remove('print-me'); });
   });
 
-  /* ---------- 詳細 ---------- */
+  /* ---------- 詳細（底部彈出卡片）---------- */
   function showDetail(key) {
     var d = dkeys[key]; if (!d) return;
     var th = CONFIG.thresholds;
     var label = { ok: '正常', short: '沒回報', low: '低電量', long: '離線太久' }[d.tier];
-    var tip = d.tier === 'long' ? '<div class="tip">已經離線 ' + Math.floor(d.hours / 24) + ' 天，建議先充電開機確認；仍沒回報再用 AC2 檢查或重設。</div>'
-      : d.tier === 'short' ? '<div class="tip" style="background:var(--yellow-bg);color:var(--yellow)">超過 ' + th.offlineHours + ' 小時沒回報，可能沒電或沒連上 Wi-Fi。</div>' : '';
-    $('detail').innerHTML = '<div class="dlg"><h2>' + esc(d.label) + (d.name ? '　' + esc(d.name) : '') + '</h2>' +
-      '<div style="margin-top:4px"><span class="pill ' + d.tier + '">' + label + '</span></div>' +
-      '<dl><dt>所屬</dt><dd>' + esc(groupName(d)) + '</dd><dt>最後回報</dt><dd>' + esc(exact(d.last)) + '</dd>' +
-      '<dt>距今</dt><dd>' + esc(ago(d.hours)) + '</dd><dt>電量</dt><dd>' + (d.battery != null ? d.battery + '%' : '未知') + '</dd>' +
-      '<dt>機型</dt><dd>' + esc(d.model) + '</dd></dl>' + tip + '<button class="btn" id="dlg-close">關閉</button></div>';
+    var tip = d.tier === 'long' ? '<div class="tip long">已經離線 ' + Math.floor(d.hours / 24) + ' 天，建議先充電開機確認；仍沒回報再用 AC2 檢查或重設。</div>'
+      : d.tier === 'short' ? '<div class="tip short">超過 ' + th.offlineHours + ' 小時沒回報，可能沒電或沒連上 Wi-Fi。</div>' : '';
+    var kv = function (k, v) { return '<div class="lrow"><span class="lr-main"><div class="lr-title">' + k + '</div></span><span class="lr-right" style="color:var(--label)">' + v + '</span></div>'; };
+    $('detail').innerHTML = '<div class="sheet-grabber"></div><div class="sheet-top"><button class="sheet-close" id="dlg-close" aria-label="關閉">' + icon('close') + '</button></div>' +
+      '<div class="sheet-body"><div class="sheet-head"><div class="sh-label">' + esc(d.label) + '</div>' +
+      (d.name ? '<h2>' + esc(d.name) + '</h2>' : '') +
+      '<div class="sh-status"><span class="badge ' + d.tier + '">' + label + '</span></div></div>' +
+      '<div class="kv">' + kv('所屬', esc(groupName(d))) + kv('最後回報', esc(exact(d.last))) + kv('距今', esc(ago(d.hours))) +
+      kv('電量', d.battery != null ? d.battery + '%' : '未知') + kv('機型', esc(d.model)) + '</div>' + tip + '</div>';
     var dlg = $('detail');
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+
+  /* ---------- 底部分頁列 ---------- */
+  function tabbarHtml() {
+    var c = counts(ALL);
+    var items = [['dash', '儀表板', 'gauge'], ['grid', '車格', 'grid'], ['todo', '待處理', 'alert'], ['print', '巡車單', 'doc'], ['more', '更多', 'more']];
+    return '<div class="tb-inner">' + items.map(function (t) {
+      var badge = (t[0] === 'todo' && c.todo > 0) ? '<span class="tb-badge">' + c.todo + '</span>' : '';
+      return '<button class="' + (state.view === t[0] ? 'on' : '') + '" data-view="' + t[0] + '" aria-current="' + (state.view === t[0] ? 'page' : 'false') + '">' +
+        icon(t[2]) + '<span>' + t[1] + '</span>' + badge + '</button>';
+    }).join('') + '</div>';
   }
 
   /* ---------- 繪製 ---------- */
   function render() {
     M = build();
     dkeys = {};
-    $('app').innerHTML = dashboard() + tabsHtml() + '<div class="filters" id="filters">' + filtersHtml() + '</div><div id="panel">' + panel() + '</div>' +
-      '<div class="footer">資料來源：Jamf School 裝置清單（唯讀），每次更新後自動換新。<br>姓名只顯示頭尾，中間以 ○ 遮蔽；公開網站不含序號與擁有者資料。<br>' +
-      '狀態規則：超過 ' + CONFIG.thresholds.offlineHours + ' 小時沒回報＝沒回報；離線超過 ' + CONFIG.thresholds.acResetDays + ' 天＝AC2 重設清單；電量低於 ' + CONFIG.thresholds.lowBattery + '%＝低電量。</div>' +
-      sheetsHtml();
+    var title = viewTitle();
+    var body;
+    if (state.view === 'dash') body = dashboard();
+    else body = largeTitle(title, updatedSub()) + filtersHtml() + panel();
+    $('app').innerHTML = '<div id="content">' + body + '</div>' + sheetsHtml();
+    $('tabbar').innerHTML = tabbarHtml();
+    $('nb-title').textContent = title;
     var q = $('q'); if (q) q.addEventListener('input', onQ);
+    onScroll();
   }
-  function onQ(e) { state.q = e.target.value; renderPanelOnly(); }
-  function renderPanelOnly() {
-    // 保留輸入框焦點：只換內容，不重建篩選列；dkeys 需重建所以重算 panel
-    var keep = dkeys; dkeys = keep; $('panel').innerHTML = panel();
+  function onQ(e) {
+    state.q = e.target.value;
+    dkeys = {};
+    // 只換內容區，保留搜尋框焦點
+    var c = $('content');
+    var body;
+    if (state.view === 'dash') body = dashboard();
+    else body = largeTitle(viewTitle(), updatedSub()) + filtersHtml() + panel();
+    c.innerHTML = body;
+    var q = $('q');
+    if (q) { q.value = state.q; q.focus(); try { q.setSelectionRange(q.value.length, q.value.length); } catch (x) {} q.addEventListener('input', onQ); }
   }
+
+  function onScroll() {
+    var nb = $('navbar');
+    if (!nb) return;
+    nb.classList.toggle('scrolled', window.scrollY > 24);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
 
   /* ---------- 事件 ---------- */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-tab],[data-filter],[data-detail],[data-cart],[data-go],[data-print],[data-toggle-actions],#refresh,#dlg-close');
+    var dlg = $('detail');
+    if (e.target === dlg) { dlg.close(); return; } // 點背景關閉
+    var t = e.target.closest('[data-view],[data-more],[data-filter],[data-detail],[data-cart],[data-go],[data-print],[data-toggle-actions],#refresh,#dlg-close');
     if (!t) return;
-    if (t.id === 'dlg-close') { $('detail').close(); return; }
-    if (t.id === 'refresh') { t.textContent = '更新中…'; load(true); return; }
+    if (t.id === 'dlg-close') { dlg.close(); return; }
+    if (t.id === 'refresh') { t.classList.add('spin'); load(true).then(function () { t.classList.remove('spin'); }); return; }
     if (t.hasAttribute('data-toggle-actions')) { state.showAllActions = !state.showAllActions; fullRender(); return; }
     if (t.hasAttribute('data-print')) { doPrint(t.getAttribute('data-print')); return; }
     if (t.hasAttribute('data-detail') && t.getAttribute('data-detail')) { showDetail(t.getAttribute('data-detail')); return; }
     if (t.hasAttribute('data-cart')) {
       var g = t.getAttribute('data-cart');
       state.cart = g; state.status = 'all'; state.q = '';
-      state.tab = g === 'T' ? 'teachers' : g === 'U' ? 'unassigned' : 'grid';
+      if (g === 'T') { state.view = 'more'; state.more = 'teachers'; }
+      else if (g === 'U') { state.view = 'more'; state.more = 'unassigned'; }
+      else { state.view = 'grid'; }
       fullRender(true); return;
     }
     if (t.hasAttribute('data-go')) {
       var go = t.getAttribute('data-go');
-      state.tab = go; if (go === 'grid') { state.status = 'all'; }
+      var m = HASH_MAP[go] || ['dash', ''];
+      state.view = m[0];
+      if (m[0] === 'todo') state.todo = m[1] || 'all';
+      if (m[0] === 'more') state.more = m[1] || 'menu';
+      if (go === 'grid') state.status = 'all';
       fullRender(true); return;
     }
-    if (t.hasAttribute('data-tab')) { state.tab = t.getAttribute('data-tab'); fullRender(false, true); return; }
+    if (t.hasAttribute('data-view')) {
+      var v = t.getAttribute('data-view');
+      if (v === state.view) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      state.view = v;
+      state.q = '';
+      fullRender(true); return;
+    }
+    if (t.hasAttribute('data-more')) { state.view = 'more'; state.more = t.getAttribute('data-more'); state.q = ''; fullRender(true); return; }
     if (t.hasAttribute('data-filter')) { state[t.getAttribute('data-filter')] = t.getAttribute('data-v'); fullRender(); return; }
   });
-  function fullRender(scroll, keepScroll) {
+  window.addEventListener('hashchange', function () { applyHash(); fullRender(true); });
+
+  function fullRender(scroll) {
     var y = window.scrollY;
     render();
-    if (scroll) { var tb = $('tabs'); if (tb) window.scrollTo({ top: tb.getBoundingClientRect().top + window.scrollY - 6, behavior: 'smooth' }); }
-    else if (keepScroll) window.scrollTo(0, y);
+    if (scroll) window.scrollTo({ top: 0 });
     else window.scrollTo(0, y);
-    try { history.replaceState(null, '', '#' + state.tab); } catch (e) {}
+    try { history.replaceState(null, '', '#' + currentHash()); } catch (e) {}
   }
 
   /* ---------- 載入 ---------- */
@@ -537,17 +710,23 @@
       return r.json();
     }).catch(function (err) { if (optional) return null; throw err; });
   }
+  var firstLoad = true;
   function load(manual) {
     return Promise.all([getJson('config.json'), getJson('data.json'), getJson('history.json', true)]).then(function (r) {
       CONFIG = r[0]; DATA = r[1]; HISTORY = r[2] || [];
-      var h = (location.hash || '').replace('#', '');
-      if (!manual && TABS.some(function (t) { return t[0] === h; })) state.tab = h;
+      if (firstLoad) { applyHash(); firstLoad = false; }
+      var y = window.scrollY;
       render();
+      window.scrollTo(0, y);
     }).catch(function (err) {
-      $('app').innerHTML = '<div class="card"><h2>資料載入失敗</h2><p class="muted" style="margin-top:6px">請稍後按重新整理再試一次。（' + esc(err.message) + '）</p><button class="btn primary" style="margin-top:10px" id="refresh">重新整理</button></div>';
+      $('app').innerHTML = '<div class="empty-state" style="margin-top:20px"><b>資料載入失敗</b>請稍後按右上角重新整理再試一次。（' + esc(err.message) + '）</div>';
     });
   }
   load();
   setInterval(function () { if (document.activeElement && document.activeElement.id === 'q') return; load(true); }, 5 * 60 * 1000);
-  setInterval(function () { if (document.activeElement && document.activeElement.id === 'q') return; if (!$('detail').open) { var y = window.scrollY; render(); window.scrollTo(0, y); } }, 60 * 1000);
+  setInterval(function () {
+    if (document.activeElement && document.activeElement.id === 'q') return;
+    if ($('detail').open) return;
+    var y = window.scrollY; render(); window.scrollTo(0, y);
+  }, 60 * 1000);
 })();
