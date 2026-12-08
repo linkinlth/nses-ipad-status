@@ -694,3 +694,16 @@ a,.link-btn,.nb-btn,.navbar .nb-btn{color:var(--m-blue)}
 }
 /* 小工具副標：蓋掉舊實色版留下的白字 */
 .widget.bad .w-sub,.widget.warn .w-sub,.widget.low .w-sub,.widget.ok .w-sub,.widget.zero .w-sub{color:var(--label-2-bg)}
+
+/* ---------- 低電量標籤（Jamf 群組）---------- */
+.low-chip{
+  display:inline-flex;align-items:center;gap:2px;margin-top:3px;padding:1px 6px 1px 4px;border-radius:99px;
+  font-size:10.5px;font-weight:600;line-height:1.5;white-space:nowrap;
+  background:var(--m-orange-bg);color:var(--m-orange);
+}
+.low-chip svg{width:12px;height:12px}
+.cell .c-batt{color:var(--m-orange)}
+.mini-dots i.low-mark{box-shadow:inset 0 0 0 2px var(--s-orange)}
+.badge.small-badge{font-size:11px;min-width:0;padding:2px 7px;margin-top:3px}
+.lr-right .badge{display:inline-flex}
+@media print{ .low-chip{background:transparent;color:#000} }

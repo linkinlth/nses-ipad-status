@@ -55,15 +55,34 @@
     if (hours > th.offlineHours) {
       status = 'offline';
       tier = hours > th.acResetDays * 24 ? 'long' : 'short';
-    } else if (d.battery != null && d.battery < th.lowBattery) {
+    } else if (isLowData(d)) {
       status = 'low'; tier = 'low';
     } else { status = 'ok'; tier = 'ok'; }
     var o = {
+      low: isLowData(d),
       kind: base.kind, group: base.group, slot: base.slot || 0, label: base.label,
       name: d.name || '', last: last, hours: hours, battery: d.battery == null ? null : d.battery,
       model: d.model || '', status: status, tier: tier, dup: !!base.dup
     };
     return o;
+  }
+
+  // 低電量：data.json 的 lowBattery（Jamf 群組「電池電量小於30%的設備」），或有電量百分比且低於門檻
+  function isLowData(d) {
+    return d.lowBattery === true || (d.battery != null && d.battery < CONFIG.thresholds.lowBattery);
+  }
+  function isLow(d) { return !!d.low; }
+  // 低電量門檻：群組名稱裡的百分比（30），沒有就用 thresholds.lowBattery
+  function lowPct() {
+    var m = /(\d+)\s*%/.exec(CONFIG.lowBatteryGroup || '');
+    return m ? parseInt(m[1], 10) : CONFIG.thresholds.lowBattery;
+  }
+  function lowText(d) {
+    return d && d.battery != null ? '電量 ' + d.battery + '%' : '電量低於 ' + lowPct() + '%';
+  }
+  function batteryKnown() {
+    return DATA.batterySource === 'group' || DATA.batterySource === 'level' ||
+      ALL.some(function (d) { return d.low || d.battery != null; });
   }
 
   function build() {
@@ -93,14 +112,15 @@
   }
 
   function counts(list) {
-    var c = { total: list.length, ok: 0, short: 0, low: 0, long: 0, offline: 0 };
+    var c = { total: list.length, ok: 0, short: 0, low: 0, long: 0, offline: 0, todo: 0 };
     list.forEach(function (d) {
+      if (isLow(d)) c.low++;
       if (d.tier === 'ok') c.ok++;
-      else if (d.tier === 'low') c.low++;
       else if (d.tier === 'short') { c.short++; c.offline++; }
       else if (d.tier === 'long') { c.long++; c.offline++; }
+      // 要處理 = 低電量（含沒回報的）＋ 離線太久，同一台只算一次
+      if (isLow(d) || d.tier === 'long') c.todo++;
     });
-    c.todo = c.low + c.long;
     return c;
   }
 
@@ -175,8 +195,7 @@
     if (ageMs > staleH * 36e5) {
       banner = '<div class="banner bad">' + icon('alert') + '<div><b>資料已經 ' + esc(agoLong(ageMs).replace('前', '')) + '沒有更新。</b>下面的「沒回報」是依現在時間重新計算的，但回報時間本身可能已經過時，請先確認更新流程有沒有在跑。</div></div>';
     }
-    var batteryKnown = ALL.filter(function (d) { return d.battery != null; }).length;
-    var battBanner = batteryKnown === 0
+    var battBanner = !batteryKnown()
       ? '<div class="banner info">' + icon('battery') + '<div>目前資料裡還沒有電量，所以「低電量」暫時都是 0；等電量資料接上後會自動顯示。</div></div>' : '';
 
     function kpi(cls, label, ic, num, sub, target) {
@@ -185,19 +204,20 @@
         '<div><div class="w-num">' + num + '<small>台</small></div><div class="w-sub">' + sub + '</div></div></button>';
     }
     var pct = function (n) { return c.total ? (n / c.total * 100) : 0; };
+    var lowOnline = ALL.filter(function (d) { return d.tier === 'low'; }).length;
     var totalCard = '<div class="widget total"><div class="w-row"><div><div class="w-head"><span>全校 iPad</span></div>' +
       '<div class="w-num">' + c.total + '<small>台</small></div></div>' +
       '<div style="flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:6px">' +
       '<div class="stackbar" style="width:100%">' +
       '<i class="seg-ok" style="width:' + pct(c.ok) + '%"></i><i class="seg-short" style="width:' + pct(c.short) + '%"></i>' +
-      '<i class="seg-low" style="width:' + pct(c.low) + '%"></i><i class="seg-long" style="width:' + pct(c.long) + '%"></i></div>' +
+      '<i class="seg-low" style="width:' + pct(lowOnline) + '%"></i><i class="seg-long" style="width:' + pct(c.long) + '%"></i></div>' +
       '<div class="stack-legend"><span style="--c:var(--sys-green)">正常</span><span style="--c:var(--sys-yellow)">沒回報</span>' +
       (c.low ? '<span style="--c:var(--sys-orange)">低電量</span>' : '') + '<span style="--c:var(--sys-red)">離線 >' + CONFIG.thresholds.acResetDays + ' 天</span></div></div></div></div>';
 
     var kpis = '<div class="widgets">' + totalCard +
       kpi('bad', '要處理', 'alert', c.todo, '低電量 + 離線超過 ' + CONFIG.thresholds.acResetDays + ' 天', 'todo') +
       kpi('warn', '沒回報', 'clock', c.offline, '超過 ' + CONFIG.thresholds.offlineHours + ' 小時沒連線', 'todo') +
-      kpi('low', '低電量', 'battery', c.low, '低於 ' + CONFIG.thresholds.lowBattery + '%', 'low') +
+      kpi('low', '低電量', 'battery', c.low, '電量低於 ' + lowPct() + '%', 'low') +
       kpi('ok', '正常', 'check', c.ok, CONFIG.thresholds.offlineHours + ' 小時內有回報', 'grid') + '</div>';
 
     // 各車狀況（分組清單）
@@ -207,16 +227,17 @@
       var dots = M.perCart[L].map(function (s) {
         if (!s.devices.length) return '<i class="empty"></i>';
         var worst = s.devices.slice().sort(function (a, b) { return rank(b) - rank(a); })[0];
-        return '<i class="' + worst.tier + (s.devices.length > 1 ? ' dup' : '') + '"></i>';
+        var lowMark = s.devices.some(isLow) && worst.tier !== 'low' ? ' low-mark' : '';
+        return '<i class="' + worst.tier + lowMark + (s.devices.length > 1 ? ' dup' : '') + '"></i>';
       }).join('');
       var empty = CONFIG.slotsPerCart - M.perCart[L].filter(function (s) { return s.devices.length; }).length;
       return hrow(L, cartShort(L), CONFIG.carts[L]['class'], cc, dots, cc.total + ' 台 · 空 ' + empty + ' 格', '<span class="cart-dot" style="background:' + cartColor(L) + '">' + L + '</span>');
     });
     rows.push(hrow('T', '教師機', '', counts(M.teachers),
-      M.teachers.map(function (d) { return '<i class="' + d.tier + '"></i>'; }).join(''), M.teachers.length + ' 台',
+      M.teachers.map(function (d) { return '<i class="' + d.tier + (isLow(d) && d.tier !== 'low' ? ' low-mark' : '') + '"></i>'; }).join(''), M.teachers.length + ' 台',
       '<span class="lead-icon" style="background:var(--sys-blue)">' + icon('person') + '</span>'));
     rows.push(hrow('U', '未分配', '', counts(M.unassigned),
-      M.unassigned.map(function (d) { return '<i class="' + d.tier + '"></i>'; }).join(''), M.unassigned.length + ' 台 · 還沒歸到車格',
+      M.unassigned.map(function (d) { return '<i class="' + d.tier + (isLow(d) && d.tier !== 'low' ? ' low-mark' : '') + '"></i>'; }).join(''), M.unassigned.length + ' 台 · 還沒歸到車格',
       '<span class="lead-icon" style="background:var(--sys-gray)">' + icon('tray') + '</span>'));
 
     var health = '<section class="block"><div class="sec-head"><h2>各車狀況</h2><span class="r">點一下看那台車</span></div>' +
@@ -228,7 +249,7 @@
     var actHtml = acts.length
       ? '<div class="list">' + shown.map(function (a) {
         return '<button class="lrow" data-detail="' + esc(a.key) + '"' + (a.go ? ' data-go="' + a.go + '"' : '') + '>' +
-          '<span class="lead-dot ' + a.cls + '"></span><span class="lr-main"><div class="lr-title">' + esc(a.title) + '</div><div class="lr-sub">' + esc(a.sub) + '</div></span><span class="chev"></span></button>';
+          '<span class="lead-dot ' + a.cls + '"></span><span class="lr-main"><div class="lr-title">' + esc(a.title).replace(/&lt;span class=&quot;nw&quot;&gt;/g, '<span class="nw">').replace(/&lt;\/span&gt;/g, '</span>') + '</div><div class="lr-sub">' + esc(a.sub) + '</div></span><span class="chev"></span></button>';
       }).join('') + '</div>' +
       (acts.length > 6 ? '<div style="text-align:center;margin-top:8px"><button class="link-btn" data-toggle-actions="1">' + (state.showAllActions ? '收合' : '看全部 ' + acts.length + ' 項') + '</button></div>' : '')
       : '<div class="list"><div class="lrow"><span class="lead-icon" style="background:var(--sys-green)">' + icon('check') + '</span><span class="lr-main"><div class="lr-title">目前沒有需要處理的事項</div></span></div></div>';
@@ -254,15 +275,16 @@
 
   function actionItems() {
     var th = CONFIG.thresholds, items = [];
-    ALL.filter(function (d) { return d.tier === 'low'; })
-      .sort(function (a, b) { return a.battery - b.battery; })
-      .forEach(function (d) {
-        items.push({ cls: 'low', key: dkey(d), title: d.label + (d.name ? ' ' + d.name : '') + '　電量 ' + d.battery + '%', sub: groupName(d) + ' · 請先充電' });
-      });
     ALL.filter(function (d) { return d.tier === 'long'; })
       .sort(function (a, b) { return b.hours - a.hours; })
       .forEach(function (d) {
-        items.push({ cls: 'long', key: dkey(d), title: d.label + (d.name ? ' ' + d.name : '') + '　離線 ' + Math.floor(d.hours / 24) + ' 天', sub: groupName(d) + ' · 建議 AC2 檢查或重設' });
+        items.push({ cls: 'long', key: dkey(d), title: d.label + (d.name ? ' ' + d.name : '') + '　<span class="nw">離線 ' + Math.floor(d.hours / 24) + ' 天' + (isLow(d) ? ' · ' + lowText(d) : '') + '</span>',
+          sub: groupName(d) + ' · 建議先充電開機確認，仍沒回報再用 AC2 檢查或重設' });
+      });
+    ALL.filter(function (d) { return isLow(d) && d.tier !== 'long'; })
+      .sort(function (a, b) { return (a.battery == null ? 999 : a.battery) - (b.battery == null ? 999 : b.battery) || b.hours - a.hours; })
+      .forEach(function (d) {
+        items.push({ cls: 'low', key: dkey(d), title: d.label + (d.name ? ' ' + d.name : '') + '　' + lowText(d) + (d.status === 'offline' ? '　· 沒回報' : ''), sub: groupName(d) + ' · 請先充電' });
       });
     Object.keys(M.perCart).forEach(function (L) {
       M.perCart[L].forEach(function (s) {
@@ -327,7 +349,7 @@
       case 'ok': return d.tier === 'ok';
       case 'offline': return d.status === 'offline';
       case 'long': return d.tier === 'long';
-      case 'low': return d.tier === 'low';
+      case 'low': return isLow(d);
       default: return false;
     }
   }
@@ -361,16 +383,20 @@
     }
     if (s.devices.length > 1) {
       var inner = s.devices.map(function (d) {
-        return '<button class="dupitem" data-detail="' + esc(dkey(d)) + '"><div class="c-name">' + esc(d.name || '—') + '</div><div class="c-time">' + ago(d.hours) + '</div></button>';
+        return '<button class="dupitem" data-detail="' + esc(dkey(d)) + '"><div class="c-name">' + esc(d.name || '—') + '</div><div class="c-time">' + ago(d.hours) + '</div>' + lowChip(d) + '</button>';
       }).join('');
       var dimD = !s.devices.some(function (d) { return matchStatus(d) && matchQ(d); }) ? ' dim' : '';
       return '<div class="cell dup' + dimD + '"><span class="c-label">' + s.label + ' 重複</span>' + inner + '</div>';
     }
     var d = s.devices[0];
     var dim = (matchStatus(d) && matchQ(d)) ? '' : ' dim';
-    var batt = d.battery != null ? '<span class="c-batt">電量 ' + d.battery + '%</span>' : '';
-    return '<button class="cell ' + d.tier + dim + '" data-detail="' + esc(dkey(d)) + '"><span class="c-label">' + d.label + '</span>' +
+    var batt = d.battery != null ? '<span class="c-batt">電量 ' + d.battery + '%</span>' : lowChip(d);
+    return '<button class="cell ' + d.tier + (isLow(d) ? ' has-low' : '') + dim + '" data-detail="' + esc(dkey(d)) + '"><span class="c-label">' + d.label + '</span>' +
       '<span class="c-name">' + esc(d.name || '—') + '</span><span class="c-time">' + ago(d.hours) + '</span>' + batt + '</button>';
+  }
+  // 低電量小標籤（淡橘色）
+  function lowChip(d) {
+    return isLow(d) ? '<span class="low-chip">' + icon('battery') + (d.battery != null ? d.battery + '%' : '低於 ' + lowPct() + '%') + '</span>' : '';
   }
 
   function gradeTag(L) {
@@ -385,7 +411,7 @@
     var anyFilter = state.cart !== 'all' || state.status !== 'all' || state.q;
     var th = CONFIG.thresholds;
     var out = '<div class="legend"><span><i style="--c:var(--sys-green)"></i>正常</span><span><i style="--c:var(--sys-yellow)"></i>沒回報 1–' + th.acResetDays + ' 天</span>' +
-      '<span><i style="--c:var(--sys-red)"></i>離線超過 ' + th.acResetDays + ' 天</span><span><i style="--c:var(--sys-orange)"></i>低電量</span><span><i class="o"></i>空格</span><span><i style="--c:var(--dup-bg);box-shadow:0 0 0 1.5px var(--sys-red) inset"></i>格號重複</span></div>';
+      '<span><i style="--c:var(--sys-red)"></i>離線超過 ' + th.acResetDays + ' 天</span><span><i style="--c:var(--sys-orange)"></i>電量低於 ' + lowPct() + '%</span><span><i class="o"></i>空格</span><span><i style="--c:var(--dup-bg);box-shadow:0 0 0 1.5px var(--sys-red) inset"></i>格號重複</span></div>';
     if (anyFilter) out += '<div class="result-line">符合條件的車上 iPad：' + matched + ' 台（沒符合的格子會變淡）</div>';
     if (state.cart === 'T' || state.cart === 'U') {
       out += '<div class="empty-state"><b>' + (state.cart === 'T' ? '教師機' : '未分配') + '不在車格裡</b>請到「更多」分頁查看。</div>';
@@ -426,15 +452,26 @@
 
   function lowPanel() {
     var th = CONFIG.thresholds;
-    var known = ALL.filter(function (d) { return d.battery != null; });
-    var list = ALL.filter(function (d) { return d.tier === 'low' && matchCart(d) && matchQ(d); }).sort(function (a, b) { return a.battery - b.battery; });
-    var out = '<section class="block"><div class="sec-head"><h2>低電量清單</h2><span class="r">低於 ' + th.lowBattery + '%</span></div>';
-    if (!known.length) {
-      out += '<div class="empty-state"><b>電量資料還沒接上</b>目前 Jamf 匯出的清單沒有電池百分比，所以暫時無法列出低電量的 iPad（電量顯示為「未知」）。<br>等電量資料接上，低於 ' + th.lowBattery + '% 的 iPad 會自動出現在這裡，並計入首頁「要處理」。</div>';
+    var known = batteryKnown();
+    var list = ALL.filter(function (d) { return isLow(d) && matchCart(d) && matchQ(d); })
+      .sort(function (a, b) { return (a.battery == null ? 999 : a.battery) - (b.battery == null ? 999 : b.battery) || b.hours - a.hours; });
+    var offN = list.filter(function (d) { return d.status === 'offline'; }).length;
+    var out = '<section class="block"><div class="sec-head"><h2>低電量清單</h2><span class="r">電量低於 ' + lowPct() + '%' + (list.length ? ' · ' + list.length + ' 台' : '') + '</span></div>';
+    if (!known) {
+      out += '<div class="empty-state"><b>電量資料還沒接上</b>目前 Jamf 匯出的清單沒有電量資訊，所以暫時無法列出低電量的 iPad。</div>';
     } else if (!list.length) {
-      out += '<div class="list"><div class="empty-ok">沒有低電量的 iPad（已有 ' + known.length + ' 台提供電量）</div></div>';
+      out += '<div class="list"><div class="empty-ok">沒有電量低於 ' + lowPct() + '% 的 iPad</div></div>';
     } else {
-      out += '<div class="list">' + list.map(function (d) { return rowHtml(d, '<b>' + d.battery + '%</b><br><span class="small">' + esc(ago(d.hours)) + '</span>'); }).join('') + '</div>';
+      out += '<div class="list">' + list.map(function (d) {
+        var right = '<span class="badge low">' + esc(d.battery != null ? d.battery + '%' : '低於 ' + lowPct() + '%') + '</span>' +
+          (d.status === 'offline' ? '<br><span class="badge ' + d.tier + ' small-badge">' + (d.tier === 'long' ? '離線太久' : '沒回報') + '</span>' : '') +
+          '<br><span class="small muted">' + esc(ago(d.hours)) + '</span>';
+        return rowHtml(d, right);
+      }).join('') + '</div>';
+    }
+    if (known && DATA.batterySource === 'group') {
+      out += '<p class="group-footer">依 Jamf 智慧群組「' + esc(CONFIG.lowBatteryGroup || '') + '」判斷，Jamf 只告訴我們低於 ' + lowPct() + '%，沒有實際百分比。' +
+        (offN ? '其中 ' + offN + ' 台同時沒回報，以沒回報的顏色顯示，並加上低電量標籤。' : '') + '</p>';
     }
     return out + '</section>';
   }
@@ -458,7 +495,8 @@
     if (!shown.length) out += '<div class="empty-state">沒有符合的裝置</div>';
     else out += '<div class="list">' + shown.map(function (d) {
       return '<button class="lrow" data-detail="' + esc(dkey(d)) + '"><span class="badge ' + d.tier + '">' + esc(d.label) + '</span>' +
-        '<span class="lr-main"><div class="lr-title">' + esc(d.name || d.model) + '</div><div class="lr-sub">' + esc(ago(d.hours)) + (d.name ? ' · ' + esc(d.model) : '') + '</div></span><span class="chev"></span></button>';
+        '<span class="lr-main"><div class="lr-title">' + esc(d.name || d.model) + '</div><div class="lr-sub">' + esc(ago(d.hours)) + (d.name ? ' · ' + esc(d.model) : '') + '</div></span>' +
+        (isLow(d) ? '<span class="badge low">低電量</span>' : '') + '<span class="chev"></span></button>';
     }).join('') + '</div>';
     if (grp === 'T') out += '<p class="group-footer">教師機不佔學生車格。姓名只顯示頭尾，中間以 ○ 遮蔽。</p>';
     if (grp === 'U') out += '<p class="group-footer">這些 iPad 在 Jamf 裡還叫「iPad」（沒有車號與格號），所以還不能放進車格。在 Jamf 改名為「NSES-車號＋兩位格號」（例如 NSES-B06）後，下次更新就會自動歸位。</p>';
@@ -502,7 +540,8 @@
       '<div class="lrow"><span class="badge ok">正常</span><span class="lr-main"><div class="lr-title">' + th.offlineHours + ' 小時內有回報</div></span></div>' +
       '<div class="lrow"><span class="badge short">沒回報</span><span class="lr-main"><div class="lr-title">超過 ' + th.offlineHours + ' 小時沒回報</div></span></div>' +
       '<div class="lrow"><span class="badge long">離線太久</span><span class="lr-main"><div class="lr-title">離線超過 ' + th.acResetDays + ' 天，列入 AC2 重設清單</div></span></div>' +
-      '<div class="lrow"><span class="badge low">低電量</span><span class="lr-main"><div class="lr-title">電量低於 ' + th.lowBattery + '%</div></span></div>' +
+      '<div class="lrow"><span class="badge low">低電量</span><span class="lr-main"><div class="lr-title">電量低於 ' + lowPct() + '%' +
+        (CONFIG.lowBatteryGroup ? '（Jamf 群組「' + esc(CONFIG.lowBatteryGroup) + '」）' : '') + '</div></span></div>' +
       '<div class="lrow"><span class="badge" style="background:var(--fill-3)">要處理</span><span class="lr-main"><div class="lr-title">低電量 ＋ 離線太久</div></span></div>' +
       '</div></section>';
     out += '<section class="block"><div class="group-label">充電車與年級</div><div class="list">' + Object.keys(CONFIG.carts).map(function (L) {
@@ -545,7 +584,13 @@
     var now = exact(NOW);
     var upd = exact(new Date(DATA.generatedAt));
     var stText = function (d) {
-      return d.tier === 'ok' ? '正常' : d.tier === 'low' ? '低電量' : d.tier === 'short' ? '沒回報' : '離線太久';
+      var t = d.tier === 'ok' ? '正常' : d.tier === 'low' ? '低電量' : d.tier === 'short' ? '沒回報' : '離線太久';
+      return t + (isLow(d) && d.tier !== 'low' ? '、低電量' : '');
+    };
+    var battText = function (d) {
+      if (d.battery != null) return d.battery + '%';
+      if (isLow(d)) return '低於 ' + lowPct() + '%';
+      return batteryKnown() ? '—' : '未知';
     };
     var head = function (title, sub) {
       return '<h1>' + esc(title) + '</h1><div class="meta"><span>' + esc(CONFIG.schoolName) + ' · ' + esc(sub) + '</span><span>資料更新：' + esc(upd) + '</span></div>' +
@@ -558,7 +603,7 @@
         M.perCart[L].filter(function (s) { return s.slot >= ly.from && s.slot <= ly.to; }).forEach(function (s) {
           if (!s.devices.length) rows += '<tr><td><b>' + s.label + '</b></td><td colspan="2" style="color:#777">空</td><td></td><td></td><td class="chk">☐</td><td class="chk">☐</td><td></td></tr>';
           s.devices.forEach(function (d) {
-            rows += '<tr><td><b>' + s.label + '</b>' + (s.devices.length > 1 ? ' ⚠' : '') + '</td><td>' + esc(d.name || '—') + '</td><td class="' + (d.tier === 'long' ? 'st-long' : '') + '">' + stText(d) + '</td><td>' + esc(exact(d.last)) + '</td><td>' + (d.battery != null ? d.battery + '%' : '未知') + '</td><td class="chk">☐</td><td class="chk">☐</td><td></td></tr>';
+            rows += '<tr><td><b>' + s.label + '</b>' + (s.devices.length > 1 ? ' ⚠' : '') + '</td><td>' + esc(d.name || '—') + '</td><td class="' + (d.tier === 'long' ? 'st-long' : '') + '">' + stText(d) + '</td><td>' + esc(exact(d.last)) + '</td><td>' + battText(d) + '</td><td class="chk">☐</td><td class="chk">☐</td><td></td></tr>';
           });
         });
       });
@@ -603,9 +648,10 @@
     $('detail').innerHTML = '<div class="sheet-grabber"></div><div class="sheet-top"><button class="sheet-close" id="dlg-close" aria-label="關閉">' + icon('close') + '</button></div>' +
       '<div class="sheet-body"><div class="sheet-head"><div class="sh-label">' + esc(d.label) + '</div>' +
       (d.name ? '<h2>' + esc(d.name) + '</h2>' : '') +
-      '<div class="sh-status"><span class="badge ' + d.tier + '">' + label + '</span></div></div>' +
+      '<div class="sh-status"><span class="badge ' + d.tier + '">' + label + '</span>' +
+      (isLow(d) && d.tier !== 'low' ? ' <span class="badge low">低電量</span>' : '') + '</div></div>' +
       '<div class="kv">' + kv('所屬', esc(groupName(d))) + kv('最後回報', esc(exact(d.last))) + kv('距今', esc(ago(d.hours))) +
-      kv('電量', d.battery != null ? d.battery + '%' : '未知') + kv('機型', esc(d.model)) + '</div>' + tip + '</div>';
+      kv('電量', d.battery != null ? d.battery + '%' : isLow(d) ? '低於 ' + lowPct() + '%' : batteryKnown() ? '未列入低電量群組' : '未知') + kv('機型', esc(d.model)) + '</div>' + tip + '</div>';
     var dlg = $('detail');
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }

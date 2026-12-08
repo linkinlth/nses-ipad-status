@@ -46,5 +46,6 @@
     "lowBattery": 20,
     "staleDataHours": 3
   },
+  "lowBatteryGroup": "電池電量小於30%的設備",
   "privateUrl": ""
 }

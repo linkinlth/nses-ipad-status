@@ -76,10 +76,19 @@ def battery_of(row):
     return None
 
 
-def status_of(last, battery, now, th):
+def in_low_battery_group(row, group_name: str) -> bool:
+    """Jamf 的 MemberOf 是像 [群組A,群組B] 的字串；裝置在智慧群組「電池電量小於30%的設備」裡就算低電量。"""
+    if not group_name:
+        return False
+    raw = (row.get("MemberOf") or "").strip().strip("[]")
+    groups = [g.strip() for g in re.split(r"[,;]", raw)]
+    return group_name in groups
+
+
+def status_of(last, battery, now, th, low_group=False):
     if last is None or (now - last) > timedelta(hours=th["offlineHours"]):
         return "offline"
-    if battery is not None and battery < th["lowBattery"]:
+    if low_group or (battery is not None and battery < th["lowBattery"]):
         return "low"
     return "ok"
 
@@ -102,6 +111,7 @@ def main():
     th = cfg["thresholds"]
     slots_per_cart = cfg.get("slotsPerCart", 20)
     now = parse_iso(args.now) if args.now else datetime.now(timezone.utc)
+    low_group_name = (cfg.get("lowBatteryGroup") or "").strip()
 
     with open(args.csv, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter=";"))
@@ -116,6 +126,7 @@ def main():
             "battery": battery_of(r),
             "model": short_model(r.get("Model")),
             "sortname": name,
+            "lowGroup": in_low_battery_group(r, low_group_name),
         }
         m = PAT_TEACHER_CART.match(name)
         if m:
@@ -168,7 +179,8 @@ def main():
             "name": rec.get("name"),
             "lastSeen": iso_z(rec["last"]),
             "battery": rec["battery"],
-            "status": status_of(rec["last"], rec["battery"], now, th),
+            "status": status_of(rec["last"], rec["battery"], now, th, rec["lowGroup"]),
+            "lowBattery": bool(rec["lowGroup"] or (rec["battery"] is not None and rec["battery"] < th["lowBattery"])),
             "model": rec["model"],
         }
 
@@ -191,10 +203,13 @@ def main():
         {"label": f"未分配 {r['n']}", **dev(r)} for r in sorted(unassigned, key=lambda r: r["n"])
     ]
 
+    all_devs_pre = [d for c in carts.values() for sl in c["slots"] for d in sl["devices"]] + teacher_out + unassigned_out
+
     data = {
         "schema": 1,
         "generatedAt": iso_z(now),
         "totalDevices": len(rows),
+        "batterySource": "group" if low_group_name else ("level" if any(d["battery"] is not None for d in all_devs_pre) else "none"),
         "carts": carts,
         "teachers": teacher_out,
         "unassigned": unassigned_out,
@@ -202,10 +217,11 @@ def main():
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     # ---- 輕量歷史：每天一筆（當天最後一次更新為準），保留 90 天 ----
-    all_devs = [d for c in carts.values() for s in c["slots"] for d in s["devices"]] + teacher_out + unassigned_out
+    all_devs = all_devs_pre
     cnt = {"ok": 0, "low": 0, "offline": 0}
     for d in all_devs:
         cnt[d["status"]] += 1
+    low_flag = sum(1 for d in all_devs if d["lowBattery"])
     today = now.astimezone(TZ).strftime("%Y-%m-%d")
     snap = {
         "date": today,
@@ -214,6 +230,7 @@ def main():
         "ok": cnt["ok"],
         "low": cnt["low"],
         "offline": cnt["offline"],
+        "lowBattery": low_flag,
     }
     hist_path = out / "history.json"
     hist = []
@@ -227,6 +244,7 @@ def main():
     hist_path.write_text(json.dumps(hist, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     print(f"data.json: {len(all_devs)} 台  正常 {cnt['ok']}  低電量 {cnt['low']}  沒回報 {cnt['offline']}")
+    print(f"  低電量標記（含沒回報的）{low_flag} 台" + (f"  來源：Jamf 群組「{low_group_name}」" if low_group_name else ""))
     print(f"  學生機 {sum(len(s['devices']) for c in carts.values() for s in c['slots'])}  教師機 {len(teacher_out)}  未分配 {len(unassigned_out)}")
 
 
