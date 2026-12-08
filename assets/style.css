@@ -692,3 +692,5 @@ a,.link-btn,.nb-btn,.navbar .nb-btn{color:var(--m-blue)}
 @media print{
   .lt-kicker,.lt-sub,.sec-head .r,.group-label,.group-footer,.seg-label,.result-line,.legend,.footer-note,.loading{color:#333}
 }
+/* 小工具副標：蓋掉舊實色版留下的白字 */
+.widget.bad .w-sub,.widget.warn .w-sub,.widget.low .w-sub,.widget.ok .w-sub,.widget.zero .w-sub{color:var(--label-2-bg)}
