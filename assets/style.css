@@ -475,26 +475,28 @@ dialog#detail[open]{animation:sheet-up .32s cubic-bezier(.2,.8,.2,1)}
   }
 }
 
-/* ---------- 背景：柔和粉彩漸層 + 模糊色塊 ---------- */
-html{background:#EEF1F8}
+/* ---------- 背景：濃一點的粉彩漸層 + 模糊色塊（iOS 17 桌布感） ---------- */
+html{background:#DCE6FA}
 body{
   background:
-    radial-gradient(60vw 50vw at 8% -6%, rgba(176,200,245,.55), transparent 62%),
-    radial-gradient(55vw 45vw at 100% 12%, rgba(205,190,240,.45), transparent 62%),
-    radial-gradient(60vw 50vw at 20% 70%, rgba(180,226,210,.40), transparent 62%),
-    radial-gradient(55vw 45vw at 95% 95%, rgba(246,214,206,.40), transparent 62%),
-    linear-gradient(180deg,#EEF1F8 0%,#F1F0F7 50%,#EEF3F4 100%);
+    radial-gradient(70vw 60vw at 5% -5%, rgba(96,150,245,.80), rgba(96,150,245,.35) 40%, transparent 70%),
+    radial-gradient(65vw 55vw at 105% 8%, rgba(168,130,240,.75), rgba(168,130,240,.30) 40%, transparent 70%),
+    radial-gradient(75vw 60vw at 10% 62%, rgba(96,205,170,.70), rgba(96,205,170,.28) 42%, transparent 72%),
+    radial-gradient(65vw 55vw at 100% 98%, rgba(250,160,135,.65), rgba(250,160,135,.25) 40%, transparent 70%),
+    radial-gradient(50vw 40vw at 55% 35%, rgba(245,190,225,.45), transparent 70%),
+    linear-gradient(165deg,#D3E1FB 0%,#E1D9F8 35%,#D4EFE6 70%,#FAE3DA 100%);
   background-attachment:fixed;
 }
 @media (prefers-color-scheme: dark){
-  html{background:#0E0F14}
+  html{background:#10142A}
   body{
     background:
-      radial-gradient(60vw 50vw at 8% -6%, rgba(70,95,160,.38), transparent 62%),
-      radial-gradient(55vw 45vw at 100% 12%, rgba(110,85,160,.32), transparent 62%),
-      radial-gradient(60vw 50vw at 20% 70%, rgba(55,120,110,.30), transparent 62%),
-      radial-gradient(55vw 45vw at 95% 95%, rgba(150,95,95,.24), transparent 62%),
-      linear-gradient(180deg,#0E0F14 0%,#11121A 50%,#0E1114 100%);
+      radial-gradient(70vw 60vw at 5% -5%, rgba(58,100,215,.70), rgba(58,100,215,.28) 40%, transparent 70%),
+      radial-gradient(65vw 55vw at 105% 8%, rgba(130,85,215,.62), rgba(130,85,215,.24) 40%, transparent 70%),
+      radial-gradient(75vw 60vw at 10% 62%, rgba(40,150,125,.55), rgba(40,150,125,.22) 42%, transparent 72%),
+      radial-gradient(65vw 55vw at 100% 98%, rgba(200,100,100,.45), rgba(200,100,100,.18) 40%, transparent 70%),
+      radial-gradient(50vw 40vw at 55% 35%, rgba(170,90,160,.30), transparent 70%),
+      linear-gradient(165deg,#121A38 0%,#1A1736 35%,#0F2424 70%,#241A22 100%);
     background-attachment:fixed;
   }
 }
@@ -682,3 +684,11 @@ dialog#detail::backdrop{background:rgba(20,22,30,.25)}
 /* 年級小標籤、連結、重新整理鈕：改柔和藍 */
 .cart-head .c-title .grade{color:var(--m-blue);background:var(--m-blue-bg)}
 a,.link-btn,.nb-btn,.navbar .nb-btn{color:var(--m-blue)}
+
+/* 背景變濃後，直接落在背景上的次要文字加深，維持可讀性（淺色模式） */
+:root{ --label-2-bg:rgba(60,60,67,.80); }
+.lt-kicker,.lt-sub,.sec-head .r,.group-label,.group-footer,.seg-label,.result-line,.legend,.footer-note,.loading{color:var(--label-2-bg)}
+@media (prefers-color-scheme: dark){ :root{ --label-2-bg:rgba(235,235,245,.72); } }
+@media print{
+  .lt-kicker,.lt-sub,.sec-head .r,.group-label,.group-footer,.seg-label,.result-line,.legend,.footer-note,.loading{color:#333}
+}
