@@ -434,3 +434,251 @@ dialog#detail[open]{animation:sheet-up .32s cubic-bezier(.2,.8,.2,1)}
   .sheet .st-long{font-weight:700}
   .sheet .foot{margin-top:4mm;font-size:9pt;color:#444}
 }
+
+/* =====================================================================
+   柔和玻璃感（frosted glass）— 放在最後，覆蓋前面的實色
+   ===================================================================== */
+:root{
+  /* 柔和的狀態色（低飽和） */
+  --m-green:#5E9E7A;  --m-green-bg:rgba(120,190,150,.20);
+  --m-amber:#A8833A;  --m-amber-bg:rgba(226,190,110,.24);
+  --m-orange:#B97B4E; --m-orange-bg:rgba(226,160,110,.20);
+  --m-red:#B8666A;    --m-red-bg:rgba(214,130,134,.18);
+  --m-blue:#5B7FB8;   --m-blue-bg:rgba(120,150,210,.16);
+  --m-gray:#7C7C86;   --m-gray-bg:rgba(140,140,150,.16);
+  /* 迷你格 / 格子用的柔和色 */
+  --s-green:#8FC7A5; --s-amber:#E6CB86; --s-orange:#E2B08A; --s-red:#DFA0A2; --s-empty:rgba(120,120,135,.28);
+  /* 玻璃材質 */
+  --glass-bg:rgba(255,255,255,.60);
+  --glass-bg-strong:rgba(255,255,255,.72);
+  --glass-border:rgba(255,255,255,.75);
+  --glass-shadow:0 10px 30px rgba(70,80,120,.08), 0 2px 6px rgba(70,80,120,.05);
+  --glass-inset:inset 0 1px 0 rgba(255,255,255,.75);
+  --glass-blur:blur(24px) saturate(160%);
+  --bar-bg:rgba(255,255,255,.55);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --m-green:#8FC7A5;  --m-green-bg:rgba(120,190,150,.18);
+    --m-amber:#D9BE7C;  --m-amber-bg:rgba(226,190,110,.18);
+    --m-orange:#D9A882; --m-orange-bg:rgba(226,160,110,.18);
+    --m-red:#D99A9C;    --m-red-bg:rgba(214,130,134,.18);
+    --m-blue:#9DB4DE;   --m-blue-bg:rgba(140,165,220,.18);
+    --m-gray:#A8A8B2;   --m-gray-bg:rgba(160,160,170,.16);
+    --s-green:#6FA98A; --s-amber:#BFA468; --s-orange:#B98A6A; --s-red:#B57C7F; --s-empty:rgba(200,200,215,.22);
+    --glass-bg:rgba(40,42,52,.48);
+    --glass-bg-strong:rgba(48,50,62,.62);
+    --glass-border:rgba(255,255,255,.12);
+    --glass-shadow:0 12px 34px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.25);
+    --glass-inset:inset 0 1px 0 rgba(255,255,255,.10);
+    --bar-bg:rgba(24,25,32,.55);
+  }
+}
+
+/* ---------- 背景：柔和粉彩漸層 + 模糊色塊 ---------- */
+html{background:#EEF1F8}
+body{
+  background:
+    radial-gradient(60vw 50vw at 8% -6%, rgba(176,200,245,.55), transparent 62%),
+    radial-gradient(55vw 45vw at 100% 12%, rgba(205,190,240,.45), transparent 62%),
+    radial-gradient(60vw 50vw at 20% 70%, rgba(180,226,210,.40), transparent 62%),
+    radial-gradient(55vw 45vw at 95% 95%, rgba(246,214,206,.40), transparent 62%),
+    linear-gradient(180deg,#EEF1F8 0%,#F1F0F7 50%,#EEF3F4 100%);
+  background-attachment:fixed;
+}
+@media (prefers-color-scheme: dark){
+  html{background:#0E0F14}
+  body{
+    background:
+      radial-gradient(60vw 50vw at 8% -6%, rgba(70,95,160,.38), transparent 62%),
+      radial-gradient(55vw 45vw at 100% 12%, rgba(110,85,160,.32), transparent 62%),
+      radial-gradient(60vw 50vw at 20% 70%, rgba(55,120,110,.30), transparent 62%),
+      radial-gradient(55vw 45vw at 95% 95%, rgba(150,95,95,.24), transparent 62%),
+      linear-gradient(180deg,#0E0F14 0%,#11121A 50%,#0E1114 100%);
+    background-attachment:fixed;
+  }
+}
+
+/* ---------- 玻璃材質套用到所有卡片 ---------- */
+.widget,.list,.cart-card,.empty-state,.banner.info,.kv{
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow),var(--glass-inset);
+}
+.widget{border-radius:var(--r-widget)}
+.widget.total{background:var(--glass-bg-strong)}
+
+/* KPI：不再用大面積實色，改成柔和玻璃 + 小圓點 + 淡色數字 */
+.widget.bad,.widget.warn,.widget.low,.widget.ok,
+.widget.zero,.widget.zero.bad,.widget.zero.warn,.widget.zero.low,.widget.zero.ok{background:var(--glass-bg);color:var(--label)}
+.widget .w-head{color:var(--label-2)}
+.widget .w-head::before{
+  content:"";width:9px;height:9px;border-radius:50%;background:var(--tone,var(--m-gray));
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--tone,var(--m-gray)) 18%,transparent);
+  flex-shrink:0;
+}
+.widget.total .w-head::before{display:none}
+.widget .w-head svg{color:var(--tone,var(--m-gray))}
+.widget .w-num{color:var(--tone,var(--label))}
+.widget .w-num small{color:var(--label-2);opacity:1}
+.widget .w-sub{color:var(--label-2)}
+.widget.bad{--tone:var(--m-red)}
+.widget.warn{--tone:var(--m-amber)}
+.widget.low{--tone:var(--m-orange)}
+.widget.ok{--tone:var(--m-green)}
+.widget.zero .w-num{opacity:1}
+.widget.zero .w-num{color:color-mix(in srgb,var(--tone,var(--label)) 70%,var(--label-2))}
+
+/* 健康比例條：柔和色 */
+.stackbar{background:rgba(120,120,135,.12)}
+.seg-ok{background:var(--s-green)}.seg-short{background:var(--s-amber)}.seg-low{background:var(--s-orange)}.seg-long{background:var(--s-red)}
+.stack-legend span::before{opacity:.95}
+
+/* 橫幅 */
+.banner.bad{background:var(--m-red-bg);color:var(--m-red);border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.banner.info svg{color:var(--m-blue)}
+
+/* 狀態文字、徽章、圓點 */
+.st.ok{color:var(--m-green)} .st.warn{color:var(--m-amber)} .st.bad{color:var(--m-red)}
+.badge.ok{background:var(--m-green-bg);color:var(--m-green)}
+.badge.short{background:var(--m-amber-bg);color:var(--m-amber)}
+.badge.low{background:var(--m-orange-bg);color:var(--m-orange)}
+.badge.long{background:var(--m-red-bg);color:var(--m-red)}
+.lead-dot.long,.lead-dot.dup{background:var(--s-red)}
+.lead-dot.low{background:var(--s-orange)}
+.lead-dot.short{background:var(--s-amber)}
+.lead-icon{color:#fff}
+
+/* 迷你格：柔和 */
+.mini-dots i.ok{background:var(--s-green)}
+.mini-dots i.short{background:var(--s-amber)}
+.mini-dots i.low{background:var(--s-orange)}
+.mini-dots i.long{background:var(--s-red)}
+.mini-dots i.empty{box-shadow:0 0 0 1px var(--s-empty) inset}
+.mini-dots i.dup{box-shadow:0 0 0 1.5px var(--glass-bg-strong),0 0 0 3px var(--m-red)}
+
+/* 車格格子：柔和淡底 + 細色條 */
+.cell{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(70,80,120,.05)}
+.cell::before{height:3px;opacity:.8}
+.cell.ok{--stripe:var(--s-green)} .cell.ok .c-time{color:var(--m-green)}
+.cell.short{--stripe:var(--s-amber);background:color-mix(in srgb,var(--s-amber) 20%,rgba(255,255,255,.45))} .cell.short .c-time{color:var(--m-amber)}
+.cell.low{--stripe:var(--s-orange);background:color-mix(in srgb,var(--s-orange) 20%,rgba(255,255,255,.45))} .cell.low .c-time,.cell.low .c-batt{color:var(--m-orange)}
+.cell.long{--stripe:var(--s-red);background:color-mix(in srgb,var(--s-red) 12%,rgba(255,255,255,.45));box-shadow:none;border:1px dashed color-mix(in srgb,var(--m-red) 45%,transparent)}
+.cell.long .c-time{color:var(--m-red)}
+.cell.empty{background:transparent;box-shadow:none;border:1px dashed var(--s-empty)}
+.cell.dup{background:color-mix(in srgb,var(--s-red) 16%,rgba(255,255,255,.45));box-shadow:none;border:1.5px solid color-mix(in srgb,var(--m-red) 50%,transparent)}
+.cell.dup .c-label{color:var(--m-red)}
+.cell.dup .dupitem + .dupitem{border-top:.5px solid color-mix(in srgb,var(--m-red) 30%,transparent)}
+.note-dup{background:var(--m-red-bg);color:var(--m-red)}
+@media (prefers-color-scheme: dark){
+  .cell{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08)}
+  .cell.short{background:color-mix(in srgb,var(--s-amber) 16%,rgba(255,255,255,.05))}
+  .cell.low{background:color-mix(in srgb,var(--s-orange) 16%,rgba(255,255,255,.05))}
+  .cell.long{background:color-mix(in srgb,var(--s-red) 14%,rgba(255,255,255,.04))}
+  .cell.empty{background:transparent}
+  .cell.dup{background:color-mix(in srgb,var(--s-red) 18%,rgba(255,255,255,.04))}
+  .cell.short .c-time{color:var(--m-amber)}
+}
+
+/* 圖例小方塊改柔和 */
+.legend i[style*="sys-green"]{--c:var(--s-green)!important}
+.legend i[style*="sys-yellow"]{--c:var(--s-amber)!important}
+.legend i[style*="sys-red"]:not([style*="dup"]){--c:var(--s-red)!important}
+.legend i[style*="sys-orange"]{--c:var(--s-orange)!important}
+
+/* 導覽列 / 分頁列：玻璃 */
+.navbar.scrolled{background:var(--bar-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.tabbar{background:var(--bar-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-top:1px solid var(--glass-border)}
+.tabbar .tb-badge{background:var(--m-red)}
+.tabbar button.on{color:var(--m-blue)}
+.nb-btn,.link-btn{color:var(--m-blue)}
+
+/* 分段控制 */
+.seg{background:rgba(120,120,135,.12)}
+.seg button.on{background:var(--glass-bg-strong);box-shadow:0 1px 4px rgba(70,80,120,.12),var(--glass-inset)}
+.search{background:rgba(120,120,135,.10)}
+
+/* 按鈕 */
+.btn{background:var(--m-blue-bg);color:var(--m-blue)}
+.btn.primary{background:var(--m-blue);color:#fff}
+
+/* 底部彈出卡片：玻璃 */
+dialog#detail{
+  background:var(--glass-bg-strong);
+  -webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);
+  border:1px solid var(--glass-border);border-bottom:0;
+}
+dialog#detail::backdrop{background:rgba(20,22,30,.25)}
+.kv{background:rgba(255,255,255,.40)}
+@media (prefers-color-scheme: dark){ .kv{background:rgba(255,255,255,.05)} }
+.tip.long{background:var(--m-red-bg);color:var(--m-red)}
+.tip.short{background:var(--m-amber-bg);color:var(--m-amber)}
+
+/* ---------- 玻璃感微調：淺色模式狀態文字加深以達 AA、去掉重複圓點、車別圓圈與圖示改淡色 ---------- */
+:root{
+  --m-green:#34694C; --m-amber:#7D6024; --m-orange:#8A5430; --m-red:#8F4A4E; --m-blue:#46649A;
+  /* 小圓點 / 色條 / 比例條用的粉彩色 */
+  --d-green:#78B894; --d-amber:#D9BC70; --d-orange:#DBA47A; --d-red:#D68F92;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --d-green:#6FA98A; --d-amber:#BFA468; --d-orange:#B98A6A; --d-red:#B57C7F; }
+}
+/* KPI 標題已有圖示，拿掉多出來的小圓點 */
+.widget .w-head::before{display:none}
+.widget .w-head svg{color:color-mix(in srgb,var(--tone,var(--m-gray)) 85%,transparent)}
+/* 數值為 0 的小工具：數字用灰色，不強調 */
+.widget.zero .w-num,.widget.zero.bad .w-num,.widget.zero.warn .w-num,.widget.zero.low .w-num,.widget.zero.ok .w-num,
+.widget.zero .w-head,.widget.zero.bad .w-head,.widget.zero.warn .w-head,.widget.zero.low .w-head,.widget.zero.ok .w-head{color:var(--label-2)}
+.widget.zero .w-head svg,.widget.zero.bad .w-head svg,.widget.zero.warn .w-head svg,.widget.zero.low .w-head svg,.widget.zero.ok .w-head svg{color:var(--label-3,var(--label-2))}
+
+/* 過時提示、橫幅 */
+.lt-sub .stale-flag{color:var(--m-red)}
+
+/* 分頁列數字：淡色底 + 深色字 */
+.tabbar .tb-badge{background:color-mix(in srgb,var(--s-red) 55%,#fff);color:#7A3A3E}
+@media (prefers-color-scheme: dark){ .tabbar .tb-badge{background:color-mix(in srgb,var(--s-red) 60%,#1a1c23);color:#F1D3D4} }
+
+/* 車別圓圈：淡色底 + 同色系深字 */
+.cart-dot,.cart-head .badge-letter{background:#E3E5EE!important;color:#4A4A58!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.cart-dot[style*="#007AFF"],.badge-letter[style*="#007AFF"]{background:#D6E1F5!important;color:#3D5588!important}
+.cart-dot[style*="#34C759"],.badge-letter[style*="#34C759"]{background:#D3EBDD!important;color:#2F5F45!important}
+.cart-dot[style*="#AF52DE"],.badge-letter[style*="#AF52DE"]{background:#E6DDF4!important;color:#5B4489!important}
+.cart-dot[style*="#FF9500"],.badge-letter[style*="#FF9500"]{background:#F5E1D1!important;color:#7A4A28!important}
+.cart-dot[style*="#FF2D55"],.badge-letter[style*="#FF2D55"]{background:#F4DCDD!important;color:#833E42!important}
+.cart-dot[style*="#5856D6"],.badge-letter[style*="#5856D6"]{background:#DEDEF2!important;color:#46447E!important}
+@media (prefers-color-scheme: dark){
+  .cart-dot,.cart-head .badge-letter{background:#2C2E3A!important;color:#C8C8D4!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  .cart-dot[style*="#007AFF"],.badge-letter[style*="#007AFF"]{background:#2F3A52!important;color:#B9CBEE!important}
+  .cart-dot[style*="#34C759"],.badge-letter[style*="#34C759"]{background:#2A3F35!important;color:#A9D6BC!important}
+  .cart-dot[style*="#AF52DE"],.badge-letter[style*="#AF52DE"]{background:#3A3250!important;color:#CDBDEB!important}
+  .cart-dot[style*="#FF9500"],.badge-letter[style*="#FF9500"]{background:#45382C!important;color:#ECC7A8!important}
+  .cart-dot[style*="#FF2D55"],.badge-letter[style*="#FF2D55"]{background:#463033!important;color:#EDBABC!important}
+  .cart-dot[style*="#5856D6"],.badge-letter[style*="#5856D6"]{background:#33324E!important;color:#C1BFEA!important}
+}
+
+/* 「更多」等清單的圖示方塊：淡色底 + 同色系圖示 */
+.lead-icon{background:rgba(120,120,135,.14)!important;color:#5C5C68!important}
+.lead-icon[style*="sys-blue"]{background:rgba(120,150,210,.20)!important;color:#46649A!important}
+.lead-icon[style*="sys-green"]{background:rgba(120,190,150,.22)!important;color:#34694C!important}
+.lead-icon[style*="sys-orange"]{background:rgba(226,160,110,.24)!important;color:#8A5430!important}
+.lead-icon[style*="sys-purple"]{background:rgba(175,140,215,.20)!important;color:#654E8F!important}
+.lead-icon[style*="sys-red"]{background:rgba(214,130,134,.20)!important;color:#8F4A4E!important}
+@media (prefers-color-scheme: dark){
+  .lead-icon{color:#C8C8D4!important}
+  .lead-icon[style*="sys-blue"]{color:#9DB4DE!important}
+  .lead-icon[style*="sys-green"]{color:#8FC7A5!important}
+  .lead-icon[style*="sys-orange"]{color:#D9A882!important}
+  .lead-icon[style*="sys-purple"]{color:#C4B2E6!important}
+  .lead-icon[style*="sys-red"]{color:#D99A9C!important}
+}
+.lrow .lr-title[style*="sys-blue"],[style*="color:var(--sys-blue)"]{color:var(--m-blue)!important}
+
+/* 列印：維持單純黑白 */
+@media print{
+  .cart-dot,.badge-letter,.lead-icon{background:transparent!important;color:#000!important;box-shadow:none!important}
+}
+/* 年級小標籤、連結、重新整理鈕：改柔和藍 */
+.cart-head .c-title .grade{color:var(--m-blue);background:var(--m-blue-bg)}
+a,.link-btn,.nb-btn,.navbar .nb-btn{color:var(--m-blue)}
