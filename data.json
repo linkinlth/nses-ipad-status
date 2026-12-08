@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-08T05:43:34Z",
+ "generatedAt": "2026-12-08T07:43:19Z",
  "totalDevices": 120,
  "carts": {
   "A": {
@@ -11,7 +11,7 @@
      "devices": [
       {
        "name": "黃○嘉",
-       "lastSeen": "2026-12-08T03:25:30Z",
+       "lastSeen": "2026-12-08T06:25:33Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -37,7 +37,7 @@
      "devices": [
       {
        "name": "邱○富",
-       "lastSeen": "2026-12-08T03:03:27Z",
+       "lastSeen": "2026-12-08T06:03:24Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -76,7 +76,7 @@
      "devices": [
       {
        "name": "黃○興",
-       "lastSeen": "2026-12-08T00:16:57Z",
+       "lastSeen": "2026-12-08T05:59:43Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -115,7 +115,7 @@
      "devices": [
       {
        "name": "林○晴",
-       "lastSeen": "2026-12-08T03:39:51Z",
+       "lastSeen": "2026-12-08T06:40:00Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -128,7 +128,7 @@
      "devices": [
       {
        "name": "蔡○璇",
-       "lastSeen": "2026-12-08T01:12:38Z",
+       "lastSeen": "2026-12-08T07:12:26Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -167,7 +167,7 @@
      "devices": [
       {
        "name": "蘇○伃",
-       "lastSeen": "2026-12-08T00:46:31Z",
+       "lastSeen": "2026-12-08T06:46:11Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -219,7 +219,7 @@
      "devices": [
       {
        "name": "陳○緹",
-       "lastSeen": "2026-12-08T03:05:26Z",
+       "lastSeen": "2026-12-08T06:04:26Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -285,7 +285,7 @@
      "devices": [
       {
        "name": "陳○謙",
-       "lastSeen": "2026-12-08T01:33:22Z",
+       "lastSeen": "2026-12-08T07:33:11Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -311,7 +311,7 @@
      "devices": [
       {
        "name": "葉○山",
-       "lastSeen": "2026-12-08T01:41:02Z",
+       "lastSeen": "2026-12-08T07:40:50Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -329,7 +329,7 @@
      "devices": [
       {
        "name": "黃○睿",
-       "lastSeen": "2026-12-08T03:37:02Z",
+       "lastSeen": "2026-12-08T06:37:09Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -368,7 +368,7 @@
      "devices": [
       {
        "name": "林○妤",
-       "lastSeen": "2026-12-08T01:14:42Z",
+       "lastSeen": "2026-12-08T07:14:32Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -394,7 +394,7 @@
      "devices": [
       {
        "name": "葉○安",
-       "lastSeen": "2026-12-08T01:37:33Z",
+       "lastSeen": "2026-12-08T07:36:39Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -420,7 +420,7 @@
      "devices": [
       {
        "name": "蔡○捷",
-       "lastSeen": "2026-12-08T03:20:05Z",
+       "lastSeen": "2026-12-08T06:20:07Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -475,7 +475,7 @@
      "devices": [
       {
        "name": "黃○霆",
-       "lastSeen": "2026-12-08T03:20:56Z",
+       "lastSeen": "2026-12-08T06:21:00Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -488,7 +488,7 @@
      "devices": [
       {
        "name": "黃○瑋",
-       "lastSeen": "2026-12-08T03:14:38Z",
+       "lastSeen": "2026-12-08T06:14:38Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -501,7 +501,7 @@
      "devices": [
       {
        "name": "曾○愷",
-       "lastSeen": "2026-12-08T03:54:46Z",
+       "lastSeen": "2026-12-08T06:54:57Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -553,7 +553,7 @@
      "devices": [
       {
        "name": "邱○軒",
-       "lastSeen": "2026-12-08T00:16:56Z",
+       "lastSeen": "2026-12-08T05:54:26Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -566,7 +566,7 @@
      "devices": [
       {
        "name": "顏○鋙",
-       "lastSeen": "2026-12-08T03:05:27Z",
+       "lastSeen": "2026-12-08T06:04:29Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -605,7 +605,7 @@
      "devices": [
       {
        "name": "樊○恩",
-       "lastSeen": "2026-12-08T03:41:07Z",
+       "lastSeen": "2026-12-08T06:41:16Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -662,7 +662,7 @@
      "devices": [
       {
        "name": "黃○柔",
-       "lastSeen": "2026-12-08T03:58:56Z",
+       "lastSeen": "2026-12-08T06:59:07Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -675,7 +675,7 @@
      "devices": [
       {
        "name": "郭○貽",
-       "lastSeen": "2026-12-08T03:14:37Z",
+       "lastSeen": "2026-12-08T06:14:38Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -714,7 +714,7 @@
      "devices": [
       {
        "name": "柯○菲",
-       "lastSeen": "2026-12-08T01:40:03Z",
+       "lastSeen": "2026-12-08T07:39:52Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -762,7 +762,7 @@
      "devices": [
       {
        "name": "韋○",
-       "lastSeen": "2026-12-08T03:16:20Z",
+       "lastSeen": "2026-12-08T06:16:22Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -788,7 +788,7 @@
      "devices": [
       {
        "name": "崑○",
-       "lastSeen": "2026-12-08T03:08:41Z",
+       "lastSeen": "2026-12-08T06:08:39Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -819,7 +819,7 @@
      "devices": [
       {
        "name": "宇○",
-       "lastSeen": "2026-12-08T03:31:57Z",
+       "lastSeen": "2026-12-08T06:32:01Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -935,7 +935,7 @@
      "devices": [
       {
        "name": "黃○哲",
-       "lastSeen": "2026-12-08T00:16:58Z",
+       "lastSeen": "2026-12-08T05:58:12Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -961,7 +961,7 @@
      "devices": [
       {
        "name": "郭○辰",
-       "lastSeen": "2026-12-08T01:17:43Z",
+       "lastSeen": "2026-12-08T07:17:27Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -992,7 +992,7 @@
      "devices": [
       {
        "name": "施○群",
-       "lastSeen": "2026-12-08T00:17:08Z",
+       "lastSeen": "2026-12-08T05:45:24Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -1018,7 +1018,7 @@
      "devices": [
       {
        "name": "李○興",
-       "lastSeen": "2026-12-08T03:48:10Z",
+       "lastSeen": "2026-12-08T06:49:22Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -1054,7 +1054,7 @@
      "devices": [
       {
        "name": "陳○甯",
-       "lastSeen": "2026-12-08T03:55:36Z",
+       "lastSeen": "2026-12-08T06:55:46Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -1154,7 +1154,7 @@
      "devices": [
       {
        "name": "陳○愷",
-       "lastSeen": "2026-12-08T01:14:00Z",
+       "lastSeen": "2026-12-08T07:13:50Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -1172,7 +1172,7 @@
      "devices": [
       {
        "name": "黃○瑋",
-       "lastSeen": "2026-12-08T03:25:21Z",
+       "lastSeen": "2026-12-08T06:25:25Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -1185,7 +1185,7 @@
      "devices": [
       {
        "name": "黃○佑",
-       "lastSeen": "2026-12-08T00:16:57Z",
+       "lastSeen": "2026-12-08T05:45:12Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -1203,7 +1203,7 @@
      "devices": [
       {
        "name": "夘○彬",
-       "lastSeen": "2026-12-08T00:16:56Z",
+       "lastSeen": "2026-12-08T05:59:04Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -1229,7 +1229,7 @@
      "devices": [
       {
        "name": "王○宸",
-       "lastSeen": "2026-12-08T03:48:41Z",
+       "lastSeen": "2026-12-08T06:49:25Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -1260,7 +1260,7 @@
      "devices": [
       {
        "name": "陳○銘",
-       "lastSeen": "2026-12-08T03:56:37Z",
+       "lastSeen": "2026-12-08T06:56:48Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -1273,7 +1273,7 @@
      "devices": [
       {
        "name": "王○霖",
-       "lastSeen": "2026-12-08T03:07:05Z",
+       "lastSeen": "2026-12-08T06:07:04Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -1286,7 +1286,7 @@
      "devices": [
       {
        "name": "劉○賓",
-       "lastSeen": "2026-12-08T03:20:35Z",
+       "lastSeen": "2026-12-08T06:20:39Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -1312,7 +1312,7 @@
      "devices": [
       {
        "name": "黃○涵",
-       "lastSeen": "2026-12-08T01:08:35Z",
+       "lastSeen": "2026-12-08T07:08:25Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -1364,7 +1364,7 @@
      "devices": [
       {
        "name": "陳○辰",
-       "lastSeen": "2026-12-08T01:23:10Z",
+       "lastSeen": "2026-12-08T07:22:59Z",
        "battery": null,
        "status": "ok",
        "model": "iPad 第 9 代"
@@ -1439,7 +1439,7 @@
   {
    "label": "教師機 8",
    "name": "林○樺",
-   "lastSeen": "2026-12-08T03:01:05Z",
+   "lastSeen": "2026-12-08T06:01:10Z",
    "battery": null,
    "status": "ok",
    "model": "iPad 第 9 代"
@@ -1479,7 +1479,7 @@
   {
    "label": "教師機 13",
    "name": "黃○雅",
-   "lastSeen": "2026-12-08T03:16:22Z",
+   "lastSeen": "2026-12-08T06:16:23Z",
    "battery": null,
    "status": "ok",
    "model": "iPad 第 9 代"
@@ -1513,7 +1513,7 @@
   {
    "label": "未分配 4",
    "name": null,
-   "lastSeen": "2026-12-08T00:16:57Z",
+   "lastSeen": "2026-12-08T05:43:17Z",
    "battery": null,
    "status": "ok",
    "model": "iPad 第 8 代"
