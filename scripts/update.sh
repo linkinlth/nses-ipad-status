@@ -8,5 +8,5 @@ python3 scripts/make_data.py --csv "$CSV"
 python3 scripts/check_privacy.py --csv "$CSV"
 git add data.json history.json
 if git diff --cached --quiet; then echo "資料沒有變化，不用提交。"; exit 0; fi
-git commit -m "資料更新 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+git -c user.name=linkinlth -c user.email=linkinlth@users.noreply.github.com commit -m "資料更新 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
 git push origin HEAD
