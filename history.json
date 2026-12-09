@@ -15,5 +15,14 @@
   "low": 8,
   "offline": 9,
   "lowBattery": 16
+ },
+ {
+  "date": "2026-12-10",
+  "at": "2026-12-09T23:42:03Z",
+  "total": 120,
+  "ok": 108,
+  "low": 3,
+  "offline": 9,
+  "lowBattery": 11
  }
 ]

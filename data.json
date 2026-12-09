@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-08T23:45:09Z",
+ "generatedAt": "2026-12-09T23:42:03Z",
  "totalDevices": 120,
  "batterySource": "group",
  "carts": {
@@ -12,7 +12,7 @@
      "devices": [
       {
        "name": "黃○嘉",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -26,7 +26,7 @@
      "devices": [
       {
        "name": "陳○倫",
-       "lastSeen": "2026-12-08T20:07:03Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -40,7 +40,7 @@
      "devices": [
       {
        "name": "邱○富",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:45Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -54,7 +54,7 @@
      "devices": [
       {
        "name": "黃○崙",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -68,7 +68,7 @@
      "devices": [
       {
        "name": "王○錡",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T22:34:21Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -82,7 +82,7 @@
      "devices": [
       {
        "name": "黃○興",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -110,7 +110,7 @@
      "devices": [
       {
        "name": "吳○樂",
-       "lastSeen": "2026-12-08T20:43:12Z",
+       "lastSeen": "2026-12-09T20:45:41Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -124,7 +124,7 @@
      "devices": [
       {
        "name": "林○晴",
-       "lastSeen": "2026-12-08T21:41:16Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -138,7 +138,7 @@
      "devices": [
       {
        "name": "蔡○璇",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -152,7 +152,7 @@
      "devices": [
       {
        "name": "翁○綝",
-       "lastSeen": "2026-12-08T20:15:39Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -166,7 +166,7 @@
      "devices": [
       {
        "name": "陳○彤",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -180,7 +180,7 @@
      "devices": [
       {
        "name": "蘇○伃",
-       "lastSeen": "2026-12-08T19:54:04Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -194,7 +194,7 @@
      "devices": [
       {
        "name": "方○薰",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -208,7 +208,7 @@
      "devices": [
       {
        "name": "黃○瑄",
-       "lastSeen": "2026-12-08T20:05:08Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -222,7 +222,7 @@
      "devices": [
       {
        "name": "邱○瑜",
-       "lastSeen": "2026-12-08T20:09:36Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -236,7 +236,7 @@
      "devices": [
       {
        "name": "陳○緹",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -250,7 +250,7 @@
      "devices": [
       {
        "name": "楊○恩",
-       "lastSeen": "2026-12-08T22:55:11Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -278,7 +278,7 @@
      "devices": [
       {
        "name": "林○陞",
-       "lastSeen": "2026-12-08T20:24:03Z",
+       "lastSeen": "2026-12-09T20:45:46Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -292,7 +292,7 @@
      "devices": [
       {
        "name": "黃○嘉",
-       "lastSeen": "2026-12-08T19:54:05Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -306,7 +306,7 @@
      "devices": [
       {
        "name": "陳○謙",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -320,7 +320,7 @@
      "devices": [
       {
        "name": "施○和",
-       "lastSeen": "2026-12-08T20:28:32Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -334,7 +334,7 @@
      "devices": [
       {
        "name": "葉○山",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:45Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -353,7 +353,7 @@
      "devices": [
       {
        "name": "黃○睿",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -367,7 +367,7 @@
      "devices": [
       {
        "name": "李○樂",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T22:09:49Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -381,7 +381,7 @@
      "devices": [
       {
        "name": "邱○忻",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -395,7 +395,7 @@
      "devices": [
       {
        "name": "林○妤",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:48Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -409,7 +409,7 @@
      "devices": [
       {
        "name": "郭○岑",
-       "lastSeen": "2026-12-08T23:27:27Z",
+       "lastSeen": "2026-12-09T20:45:45Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -423,7 +423,7 @@
      "devices": [
       {
        "name": "葉○安",
-       "lastSeen": "2026-12-08T19:54:04Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -437,7 +437,7 @@
      "devices": [
       {
        "name": "王○霏",
-       "lastSeen": "2026-12-08T20:53:03Z",
+       "lastSeen": "2026-12-09T20:53:03Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -451,7 +451,7 @@
      "devices": [
       {
        "name": "蔡○捷",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -465,7 +465,7 @@
      "devices": [
       {
        "name": "郭○翔",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:45Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -508,7 +508,7 @@
      "devices": [
       {
        "name": "黃○霆",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -522,7 +522,7 @@
      "devices": [
       {
        "name": "黃○瑋",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -536,7 +536,7 @@
      "devices": [
       {
        "name": "曾○愷",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -550,7 +550,7 @@
      "devices": [
       {
        "name": "邱○俊",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -564,7 +564,7 @@
      "devices": [
       {
        "name": "吳○恩",
-       "lastSeen": "2026-12-08T19:54:01Z",
+       "lastSeen": "2026-12-09T20:47:29Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -578,7 +578,7 @@
      "devices": [
       {
        "name": "吳○鈞",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -592,7 +592,7 @@
      "devices": [
       {
        "name": "邱○軒",
-       "lastSeen": "2026-12-08T19:54:01Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -606,7 +606,7 @@
      "devices": [
       {
        "name": "顏○鋙",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:45Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -620,7 +620,7 @@
      "devices": [
       {
        "name": "楊○瑜",
-       "lastSeen": "2026-12-08T22:47:02Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -634,7 +634,7 @@
      "devices": [
       {
        "name": "蘇○心",
-       "lastSeen": "2026-12-08T20:03:36Z",
+       "lastSeen": "2026-12-09T23:10:03Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -648,7 +648,7 @@
      "devices": [
       {
        "name": "樊○恩",
-       "lastSeen": "2026-12-08T19:54:05Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -667,7 +667,7 @@
      "devices": [
       {
        "name": "楊○恬",
-       "lastSeen": "2026-12-08T22:28:29Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -681,7 +681,7 @@
      "devices": [
       {
        "name": "黃○潔",
-       "lastSeen": "2026-12-08T20:57:13Z",
+       "lastSeen": "2026-12-09T20:57:21Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -695,7 +695,7 @@
      "devices": [
       {
        "name": "劉○語",
-       "lastSeen": "2026-12-08T23:18:37Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -709,7 +709,7 @@
      "devices": [
       {
        "name": "黃○柔",
-       "lastSeen": "2026-12-08T22:01:06Z",
+       "lastSeen": "2026-12-09T20:45:41Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -723,7 +723,7 @@
      "devices": [
       {
        "name": "郭○貽",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -737,7 +737,7 @@
      "devices": [
       {
        "name": "蔡○璇",
-       "lastSeen": "2026-12-08T20:02:31Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -751,7 +751,7 @@
      "devices": [
       {
        "name": "張○沛",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -765,7 +765,7 @@
      "devices": [
       {
        "name": "柯○菲",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -783,10 +783,10 @@
      "devices": [
       {
        "name": "聖○",
-       "lastSeen": "2026-12-08T19:59:32Z",
+       "lastSeen": "2026-12-09T20:45:45Z",
        "battery": null,
-       "status": "low",
-       "lowBattery": true,
+       "status": "ok",
+       "lowBattery": false,
        "model": "iPad 第 9 代"
       }
      ]
@@ -797,7 +797,7 @@
      "devices": [
       {
        "name": "璨○",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:51Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -816,7 +816,7 @@
      "devices": [
       {
        "name": "韋○",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -830,7 +830,7 @@
      "devices": [
       {
        "name": "玟○",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:46:01Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -844,10 +844,10 @@
      "devices": [
       {
        "name": "崑○",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
-       "status": "low",
-       "lowBattery": true,
+       "status": "ok",
+       "lowBattery": false,
        "model": "iPad 第 9 代"
       }
      ]
@@ -858,10 +858,10 @@
      "devices": [
       {
        "name": "采○",
-       "lastSeen": "2026-12-08T19:54:07Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
-       "status": "low",
-       "lowBattery": true,
+       "status": "ok",
+       "lowBattery": false,
        "model": "iPad 第 9 代"
       }
      ]
@@ -877,7 +877,7 @@
      "devices": [
       {
        "name": "宇○",
-       "lastSeen": "2026-12-08T21:33:02Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -896,7 +896,7 @@
      "devices": [
       {
        "name": "涵○",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:41Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -904,7 +904,7 @@
       },
       {
        "name": "采○",
-       "lastSeen": "2026-12-08T19:54:01Z",
+       "lastSeen": "2026-12-09T20:45:41Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -918,7 +918,7 @@
      "devices": [
       {
        "name": "甄○",
-       "lastSeen": "2026-12-08T19:54:05Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -937,10 +937,10 @@
      "devices": [
       {
        "name": "韓○甯",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
-       "status": "low",
-       "lowBattery": true,
+       "status": "ok",
+       "lowBattery": false,
        "model": "iPad 第 9 代"
       }
      ]
@@ -985,7 +985,7 @@
      "devices": [
       {
        "name": "黃○宸",
-       "lastSeen": "2026-12-08T20:07:04Z",
+       "lastSeen": "2026-12-09T14:11:15Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -999,7 +999,7 @@
      "devices": [
       {
        "name": "黃○哲",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:58:47Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1013,7 +1013,7 @@
      "devices": [
       {
        "name": "黃○澄",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:44Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1027,7 +1027,7 @@
      "devices": [
       {
        "name": "郭○辰",
-       "lastSeen": "2026-12-08T19:54:07Z",
+       "lastSeen": "2026-12-09T20:45:54Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1046,7 +1046,7 @@
      "devices": [
       {
        "name": "陳○鈜",
-       "lastSeen": "2026-12-08T19:54:07Z",
+       "lastSeen": "2026-12-09T20:47:48Z",
        "battery": null,
        "status": "low",
        "lowBattery": true,
@@ -1060,7 +1060,7 @@
      "devices": [
       {
        "name": "施○群",
-       "lastSeen": "2026-12-08T20:45:28Z",
+       "lastSeen": "2026-12-09T17:45:32Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1074,7 +1074,7 @@
      "devices": [
       {
        "name": "黃○驊",
-       "lastSeen": "2026-12-08T20:58:26Z",
+       "lastSeen": "2026-12-09T23:40:25Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1088,7 +1088,7 @@
      "devices": [
       {
        "name": "李○興",
-       "lastSeen": "2026-12-08T21:49:53Z",
+       "lastSeen": "2026-12-09T20:45:45Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1112,7 +1112,7 @@
      "devices": [
       {
        "name": "黃○璇",
-       "lastSeen": "2026-12-08T19:54:01Z",
+       "lastSeen": "2026-12-09T20:45:44Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1126,7 +1126,7 @@
      "devices": [
       {
        "name": "陳○甯",
-       "lastSeen": "2026-12-08T19:54:05Z",
+       "lastSeen": "2026-12-09T20:45:47Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1140,7 +1140,7 @@
      "devices": [
       {
        "name": "林○容",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1154,7 +1154,7 @@
      "devices": [
       {
        "name": "黃○洺",
-       "lastSeen": "2026-12-08T23:30:18Z",
+       "lastSeen": "2026-12-09T20:45:44Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1168,7 +1168,7 @@
      "devices": [
       {
        "name": "羅○芸",
-       "lastSeen": "2026-12-08T19:54:09Z",
+       "lastSeen": "2026-12-09T20:45:43Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1187,7 +1187,7 @@
      "devices": [
       {
        "name": "劉○玲",
-       "lastSeen": "2026-12-08T23:35:27Z",
+       "lastSeen": "2026-12-09T20:45:41Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1201,7 +1201,7 @@
      "devices": [
       {
        "name": "戴○辰",
-       "lastSeen": "2026-12-08T20:29:07Z",
+       "lastSeen": "2026-12-09T20:45:41Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1215,7 +1215,7 @@
      "devices": [
       {
        "name": "顏○秀",
-       "lastSeen": "2026-12-08T19:54:07Z",
+       "lastSeen": "2026-12-09T20:45:47Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1233,7 +1233,7 @@
      "devices": [
       {
        "name": "陳○愷",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1252,7 +1252,7 @@
      "devices": [
       {
        "name": "黃○瑋",
-       "lastSeen": "2026-12-08T19:54:08Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1266,7 +1266,7 @@
      "devices": [
       {
        "name": "黃○佑",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1285,7 +1285,7 @@
      "devices": [
       {
        "name": "夘○彬",
-       "lastSeen": "2026-12-08T19:54:01Z",
+       "lastSeen": "2026-12-09T20:45:41Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1299,7 +1299,7 @@
      "devices": [
       {
        "name": "吳○辰",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T22:21:31Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1313,7 +1313,7 @@
      "devices": [
       {
        "name": "王○宸",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:44Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1327,7 +1327,7 @@
      "devices": [
       {
        "name": "蔡○辰",
-       "lastSeen": "2026-12-08T19:54:05Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1346,7 +1346,7 @@
      "devices": [
       {
        "name": "陳○銘",
-       "lastSeen": "2026-12-08T21:58:40Z",
+       "lastSeen": "2026-12-09T20:45:41Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1360,7 +1360,7 @@
      "devices": [
       {
        "name": "王○霖",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1374,7 +1374,7 @@
      "devices": [
       {
        "name": "劉○賓",
-       "lastSeen": "2026-12-08T19:54:06Z",
+       "lastSeen": "2026-12-09T21:20:18Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1388,7 +1388,7 @@
      "devices": [
       {
        "name": "林○哲",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:41Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1402,7 +1402,7 @@
      "devices": [
       {
        "name": "黃○涵",
-       "lastSeen": "2026-12-08T19:54:03Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1416,7 +1416,7 @@
      "devices": [
       {
        "name": "李○錡",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1430,7 +1430,7 @@
      "devices": [
       {
        "name": "黃○榛",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T20:45:41Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1444,7 +1444,7 @@
      "devices": [
       {
        "name": "李○馨",
-       "lastSeen": "2026-12-08T19:54:02Z",
+       "lastSeen": "2026-12-09T22:31:55Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1458,7 +1458,7 @@
      "devices": [
       {
        "name": "陳○辰",
-       "lastSeen": "2026-12-08T19:54:04Z",
+       "lastSeen": "2026-12-09T20:45:42Z",
        "battery": null,
        "status": "ok",
        "lowBattery": false,
@@ -1478,7 +1478,7 @@
   {
    "label": "教師機 1",
    "name": "蔡○憲",
-   "lastSeen": "2026-12-08T19:54:02Z",
+   "lastSeen": "2026-12-09T20:45:42Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1487,7 +1487,7 @@
   {
    "label": "教師機 2",
    "name": "A○○s",
-   "lastSeen": "2026-12-08T19:54:03Z",
+   "lastSeen": "2026-12-09T20:45:43Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1514,16 +1514,16 @@
   {
    "label": "教師機 5",
    "name": "安○婷",
-   "lastSeen": "2026-12-08T19:54:03Z",
+   "lastSeen": "2026-12-09T20:45:41Z",
    "battery": null,
-   "status": "low",
-   "lowBattery": true,
+   "status": "ok",
+   "lowBattery": false,
    "model": "iPad 第 9 代"
   },
   {
    "label": "教師機 6",
    "name": "施○恩",
-   "lastSeen": "2026-12-08T19:54:02Z",
+   "lastSeen": "2026-12-09T20:45:43Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1532,16 +1532,16 @@
   {
    "label": "教師機 7",
    "name": "李○修",
-   "lastSeen": "2026-12-08T19:54:02Z",
+   "lastSeen": "2026-12-09T20:45:43Z",
    "battery": null,
-   "status": "low",
-   "lowBattery": true,
+   "status": "ok",
+   "lowBattery": false,
    "model": "iPad 第 9 代"
   },
   {
    "label": "教師機 8",
    "name": "林○樺",
-   "lastSeen": "2026-12-08T19:54:02Z",
+   "lastSeen": "2026-12-09T06:01:01Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1559,7 +1559,7 @@
   {
    "label": "教師機 10",
    "name": "羅○華",
-   "lastSeen": "2026-12-08T19:56:52Z",
+   "lastSeen": "2026-12-09T20:45:42Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1568,7 +1568,7 @@
   {
    "label": "教師機 11",
    "name": "陳○榮",
-   "lastSeen": "2026-12-08T19:54:03Z",
+   "lastSeen": "2026-12-09T20:45:42Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1586,7 +1586,7 @@
   {
    "label": "教師機 13",
    "name": "黃○雅",
-   "lastSeen": "2026-12-08T19:54:04Z",
+   "lastSeen": "2026-12-09T21:16:08Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1597,7 +1597,7 @@
   {
    "label": "未分配 1",
    "name": null,
-   "lastSeen": "2026-12-08T19:54:01Z",
+   "lastSeen": "2026-12-09T20:45:41Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1606,7 +1606,7 @@
   {
    "label": "未分配 2",
    "name": null,
-   "lastSeen": "2026-12-08T20:50:31Z",
+   "lastSeen": "2026-12-09T20:45:44Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1615,7 +1615,7 @@
   {
    "label": "未分配 3",
    "name": null,
-   "lastSeen": "2026-12-08T20:25:23Z",
+   "lastSeen": "2026-12-09T20:45:42Z",
    "battery": null,
    "status": "low",
    "lowBattery": true,
@@ -1624,7 +1624,7 @@
   {
    "label": "未分配 4",
    "name": null,
-   "lastSeen": "2026-12-08T19:54:03Z",
+   "lastSeen": "2026-12-09T20:45:43Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1633,7 +1633,7 @@
   {
    "label": "未分配 5",
    "name": null,
-   "lastSeen": "2026-12-08T19:54:02Z",
+   "lastSeen": "2026-12-09T20:45:42Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1642,7 +1642,7 @@
   {
    "label": "未分配 6",
    "name": null,
-   "lastSeen": "2026-12-08T20:26:51Z",
+   "lastSeen": "2026-12-09T14:28:59Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1651,7 +1651,7 @@
   {
    "label": "未分配 7",
    "name": null,
-   "lastSeen": "2026-12-08T19:54:05Z",
+   "lastSeen": "2026-12-09T20:45:58Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1660,7 +1660,7 @@
   {
    "label": "未分配 8",
    "name": null,
-   "lastSeen": "2026-12-08T20:09:49Z",
+   "lastSeen": "2026-12-09T20:45:42Z",
    "battery": null,
    "status": "ok",
    "lowBattery": false,
@@ -1669,10 +1669,10 @@
   {
    "label": "未分配 9",
    "name": null,
-   "lastSeen": "2026-12-08T14:24:24Z",
+   "lastSeen": "2026-12-09T14:29:46Z",
    "battery": null,
-   "status": "ok",
-   "lowBattery": false,
+   "status": "low",
+   "lowBattery": true,
    "model": "iPad 第 8 代"
   },
   {
